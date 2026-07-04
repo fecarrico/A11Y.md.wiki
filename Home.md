@@ -33,5 +33,5 @@ If you have ideas on how to improve the AI Behavioral Contract or the Reference 
 ## Why use it?
 
 1. **Accessibility from Genesis:** Your AI agents are conditioned to prioritize semantic HTML and ARIA patterns before they even start writing styles.
-2. **Deterministic Context:** AI models hallucinate when instructions are vague. A11Y.md provides strict, unambiguous rules that agents can follow.
+2. **Deterministic Context:** AI models hallucinate when instructions are vague. A11Y.md provides strict, unambiguous rules that agents can follow. (See [Practical Examples](Practical-Examples)).
 3. **Task Completion is the Metric:** Accessibility here is not about chasing audit scores; it's a precondition for use. If a user cannot complete a task, the feature is broken.

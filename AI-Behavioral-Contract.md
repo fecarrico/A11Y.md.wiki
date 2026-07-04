@@ -27,10 +27,12 @@ Sometimes, accessibility constraints clash with requested visual designs (e.g., 
 ### 6. UI Component Interrogation
 The "clickable div" is the most prevalent anti-pattern in AI-generated code.
 **The Constraint:** Before the AI ever adds an `onClick` event to a non-semantic element like `<div>` or `<span>`, it must stop, interrogate the structure, and propose replacing it with a native `<button>` or `<a>`. This acts as an internal circuit breaker for bad code.
+*Read more: [Anti-patterns & Protocol](Anti-patterns-and-Protocol)*
 
 ### 7. Framework Adaptation
 The A11Y.md reference guides use React/TSX as a baseline, but the AI must act as a semantic translator.
 **The Constraint:** The AI must transpose accessible patterns to the active project's framework (Vue, Angular, Svelte, vanilla JS) while preserving strict semantic equivalence. It cannot inject React code into an Angular project just because the documentation used React.
+*Read more: [Framework Adaptation](Framework-Adaptation)*
 
 ### 8. Mode Awareness
 AI agents often attempt to rewrite entire files to fix a single missing `aria-label`, destroying the developer's work.

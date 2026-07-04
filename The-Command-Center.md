@@ -42,5 +42,12 @@ The visual boundaries the AI must respect when generating frontend code:
 > **Why Absolute Values?**
 > This often causes debate in the community, but there is a specific reason for these absolute numbers: AI models need deterministic boundaries. Without absolute numbers (like 12px or 44px), Large Language Models hallucinate "visually pleasing" solutions that completely fail real-world accessibility. These absolute values do not restrict your design; they act as an unnegotiable "mathematical floor" for the machine to operate safely.
 
+*Read more: [Visual Perception & Color](Visual-Perception)*
+
 ## 6. Verification Workflow
 While A11Y.md is designed to generate accessible code from the start, it provides a 5-step "Definition of Done" that the AI and humans can use to validate the final output, ranging from automated linters to perceptual checks.
+*Read more: [Governance & Compliance](Governance-and-Compliance) and [Operational Templates](Operational-Templates)*
+
+## 7. The Reference Hub
+A11Y.md acts as a dispatcher for 20 deep engineering guides that are loaded on-demand by the AI.
+*Read more: [Reference Library](Reference-Library)*
