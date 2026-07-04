@@ -1,0 +1,64 @@
+# Anti-patterns and The Complex Protocol
+
+When dealing with AI-generated code, knowing what *not* to do is often more important than knowing what to do. 
+
+A11Y.md explicitly bans certain development patterns. If you or your AI agent attempt to use them, you are violating the core architecture of the project.
+
+## The Ultimate Sin: The Clickable Div
+This is the most prevalent anti-pattern in modern frontend development, massively accelerated by AI agents optimizing for visual aesthetics.
+
+**The Violation:** Adding an `onClick` event to a non-semantic element like a `<div>` or a `<span>`.
+```jsx
+// ❌ CRITICAL VIOLATION
+<div className="beautiful-button" onClick={() => submit()}>
+  Submit
+</div>
+```
+
+**Why it fails:** A `<div>` is invisible to a keyboard. A user navigating with `Tab` will pass right over it. A screen reader will not announce it as actionable. The feature is completely broken for assistive tech.
+
+**The Solution:** The AI is instructed (via Rule 6 of the Behavioral Contract) to intercept this and replace it with a native `<button>`. If a `<div>` *must* be used for legacy reasons, the AI is forced to implement the entire ARIA pattern:
+```jsx
+// ✅ Acceptable Fallback (But native is preferred)
+<div 
+  role="button" 
+  tabIndex={0} 
+  onClick={() => submit()}
+  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') submit() }}
+>
+  Submit
+</div>
+```
+
+## Leaked Focus Traps
+When a modal or dialogue opens, the keyboard focus must be trapped inside it.
+
+**The Violation:** A modal opens, but the user can press `Tab` and navigate to the links on the background page (which might be obscured by a dark overlay).
+
+**The Solution:** When a modal opens:
+1. Focus MUST move into the modal.
+2. Focus MUST be trapped within the modal.
+3. Focus MUST return to the triggering element when the modal is closed.
+
+## Placeholder Labels
+**The Violation:** Using the `placeholder` attribute as the only label for an input field.
+```jsx
+// ❌ HIGH VIOLATION
+<input type="text" placeholder="Enter your email" />
+```
+
+**Why it fails:** Placeholders disappear the moment the user starts typing. This causes cognitive friction, and many screen readers ignore placeholders entirely.
+**The Solution:** Always use explicit `<label>` tags tied to the input via `id` and `for` (or `htmlFor`).
+
+---
+
+# The Complex Component Protocol
+
+What happens when you need to build a highly exotic component (like a multi-axis data visualization chart) that isn't covered by the 20 reference guides?
+
+The AI is explicitly forbidden from "guessing" or hallucinating a solution. It must follow a strict 4-step protocol:
+
+1. **Identify:** The AI must first search the official [WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/) to see if a similar pattern exists.
+2. **Validate:** If a pattern is found, build a prototype and test it with a screen reader.
+3. **Document:** If no exact pattern exists, the AI must explicitly document the expected keyboard behavior and screen reader announcements to align with the human developer.
+4. **Scale:** Once the human validates the exotic component, the AI should create a new `guide-exotic-component.md` file in the `references/` folder so it becomes part of the project's permanent memory.
