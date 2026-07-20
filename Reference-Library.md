@@ -2,9 +2,9 @@
 
 The core `A11Y.md` file is the command center, but it cannot contain the specific ARIA logic for every single component in existence. That is why the project includes a massive **Reference Library**.
 
-Currently containing **20 engineering guides** (`guide-*.md`), this library is an actionable, code-ready database of accessibility protocols.
+Currently containing **21 engineering guides** (`guide-*.md`), this library is an actionable, code-ready database of accessibility protocols.
 
-## The Taxonomy of the 20 Guides
+## The Taxonomy of the 21 Guides
 
 To manage complexity, the library is divided into four logical domains:
 
@@ -25,7 +25,7 @@ Lidando com a macro-escala de como o usuário navega e percebe o conteúdo.
 - `guide-content-interaction.md` — Microcopy, timeouts, media alternatives.
 - `guide-visual-perception.md` — Colors, contrasts (APCA/WCAG), color blindness rules.
 - `guide-images.md` — Alt text heuristics (decorative vs informative vs complex).
-- `guide-responsive-mobile.md` — Zoom scaling up to 400%, reflow, touch targets.
+- `guide-responsive-mobile.md` — Text resize up to 200% (SC 1.4.4), reflow at 320 CSS px ≈ 400% zoom (SC 1.4.10), touch targets.
 
 ### Domain 3: Dynamic & Modern Patterns
 Focused on Single Page Applications (SPAs) and rich interactions that typically break screen readers.
@@ -39,12 +39,13 @@ Guides geared towards software architecture, accessibility DevOps, and auditing.
 - `guide-governance.md` — Audit prep (EN 301 549, ADA), legal documentation.
 - `guide-compliance-profiles.md` — How to apply and transition between Shield, Standard, and Launchpad.
 - `guide-framework-mapping.md` — How to transpose semantic patterns across React, Vue, Svelte, and Angular.
+- `guide-platform-native.md` — The web→native translation layer: how to map semantic intent (never web idioms) to iOS, Android, React Native, and Flutter.
 
 ---
 
 ## Lazy Context Loading in Action
 
-If you ask your AI to *"Build a DataGrid with drag & drop and infinite pagination"*, you do not want it to load all 20 guides into its memory. Doing so would bloat the prompt, waste tokens, and confuse the AI.
+If you ask your AI to *"Build a DataGrid with drag & drop and infinite pagination"*, you do not want it to load all 21 guides into its memory. Doing so would bloat the prompt, waste tokens, and confuse the AI.
 
 Because of **Rule 2 of the AI Behavioral Contract (Lazy Context Loading)**, the AI is programmed to manage its own context. It will surgically search your repository and load only:
 1. `A11Y.md` (The core rules)

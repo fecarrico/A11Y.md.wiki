@@ -29,7 +29,7 @@ This workflow is ordered from least effort (automated) to highest effort (percep
 1. ✅ **Technical Check (Automated):** Does the code pass your integrated linter (e.g., `eslint-plugin-jsx-a11y`) and engine scans (e.g., Deque Axe Core)?
 2. ✅ **Tab Order (Manual):** Can you navigate the entire new feature using only the `Tab`, `Space`, `Enter`, and `Arrow` keys? Are there any keyboard traps?
 3. ✅ **User Flow (Manual):** Do dynamic interactions (like a success toast appearing after submitting a form) get announced by the screen reader via `aria-live`?
-4. ✅ **Zoom (Manual):** If you zoom your browser to 400%, does the UI remain functional? Does text reflow correctly, or does it overlap and break?
+4. ✅ **Zoom & Reflow (Manual):** Does text resize up to 200% without loss of content or function (SC 1.4.4)? Does content reflow at 320 CSS px width — equivalent to 400% zoom on a 1280px viewport — without two-dimensional scrolling (SC 1.4.10)?
 5. ✅ **Color & Perception (Simulated):** If you view the site in grayscale (using a colorblindness simulator), is any functional information lost?
 
 If a feature fails any of these 5 checks, it is **technically broken**.

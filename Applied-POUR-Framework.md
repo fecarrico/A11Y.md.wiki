@@ -20,7 +20,7 @@ When the AI generates code governed by A11Y.md, it is constrained by these appli
 
 - **Keyboard First:** The AI is forbidden from creating pointer-exclusive listeners without keyboard equivalents. It is biased toward native HTML elements (`<button>`, `<a>`) that possess built-in keyboard support.
 - **Visible Focus:** The AI cannot generate `outline: none` without providing a visible fallback. Focus management is treated as a critical requirement, especially in single-page applications after route transitions.
-- **Hit Areas:** Interactive targets must be generated with a minimum touch area of 44x44px. The AI uses CSS padding to ensure this invisible hit area is met even if the visual target is smaller.
+- **Hit Areas:** Interactive targets must meet the WCAG 2.2 AA floor of 24x24 CSS pixels (SC 2.5.8), but the AI designs to the 44x44px House Rule† — the ergonomic floor shared by Apple HIG and Material Design (normative under the Shield profile via SC 2.5.5). The AI uses CSS padding to ensure this invisible hit area is met even if the visual target is smaller.
 
 ## 3. Understandable
 *The AI is instructed to make interactions predictable and clear.*

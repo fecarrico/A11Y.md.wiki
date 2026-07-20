@@ -54,11 +54,11 @@ When a modal or dialogue opens, the keyboard focus must be trapped inside it.
 
 # The Complex Component Protocol
 
-What happens when you need to build a highly exotic component (like a multi-axis data visualization chart) that isn't covered by the 20 reference guides?
+What happens when you need to build a highly exotic component (like a multi-axis data visualization chart) that isn't covered by the 21 reference guides?
 
 The AI is explicitly forbidden from "guessing" or hallucinating a solution. It must follow a strict 4-step protocol:
 
 1. **Identify:** The AI must first search the official [WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/) to see if a similar pattern exists.
-2. **Validate:** If a pattern is found, build a prototype and test it with a screen reader.
+2. **Validate:** The AI must request **human validation with a screen reader**. It is explicitly forbidden from claiming this test was performed, or from fabricating its results — screen reader testing is perceptual and cannot be simulated by the model.
 3. **Document:** If no exact pattern exists, the AI must explicitly document the expected keyboard behavior and screen reader announcements to align with the human developer.
-4. **Scale:** Once the human validates the exotic component, the AI should create a new `guide-exotic-component.md` file in the `references/` folder so it becomes part of the project's permanent memory.
+4. **Scale:** Once the human validates the exotic component, the AI records the resolved pattern in `A11Y-DECISIONS.md` — indexed by pattern — so future components reuse it instead of re-deriving it.
