@@ -40,6 +40,21 @@ When a modal or dialogue opens, the keyboard focus must be trapped inside it.
 2. Focus MUST be trapped within the modal.
 3. Focus MUST return to the triggering element when the modal is closed.
 
+## ARIA Soup
+
+Div soup had a sequel. The [WebAIM Million 2026](https://webaim.org/projects/million/) found pages now averaging **133+ ARIA attributes** — more than 6× the 2019 figure — and pages with more ARIA showing **more** detected errors, not fewer. Frameworks and AI agents generate ARIA confidently; most of it is noise or actively harmful.
+
+**The Violation:** Adding ARIA where native HTML already provides the semantics.
+
+```jsx
+// ❌ VIOLATIONS — ARIA as seasoning
+<button role="button">Save</button>          // redundant role — valid per ARIA in HTML, but NOT RECOMMENDED
+<button aria-label="Save">Save</button>      // duplicates visible text — invites drift into an SC 2.5.3 failure
+<button aria-expanded="false" onClick={toggle}>Menu</button> // hardcoded state, never synced — fails SC 4.1.2
+```
+
+**The Rule:** *No ARIA is better than bad ARIA.* ARIA is the fallback for gaps in native semantics (per the W3C's [First Rule of ARIA Use](https://www.w3.org/TR/using-aria/#rule1)) — the agent must reach for the native element first, and justify every ARIA attribute it adds.
+
 ## Placeholder Labels
 **The Violation:** Using the `placeholder` attribute as the only label for an input field.
 ```jsx

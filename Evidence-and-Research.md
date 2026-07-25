@@ -13,7 +13,7 @@
   - **56.1 errors per page** on average (+10.1% over 2025); one error every 26 page elements.
   - **133+ ARIA attributes per page** on average — more than **6× the 2019 number** — and pages with more ARIA correlate with **more** errors, not fewer ("ARIA soup").
   - The same six error categories (low contrast, missing alt text, unlabeled inputs, empty links…) have accounted for **96% of all errors for seven straight years**.
-- **What A11Y.md does about it:** The core file's anti-patterns target exactly those six recurring categories, and the AI Behavior Contract prefers **native HTML over ARIA** — the agent is instructed to reach for semantics first and ARIA only where the platform has no native answer. More generated markup should not mean more broken markup.
+- **What A11Y.md does about it:** The core file's anti-patterns target exactly those six recurring categories — including a named **[ARIA Soup anti-pattern](Anti-patterns-and-Protocol#aria-soup)** (*no ARIA is better than bad ARIA*: no redundant roles, no labels duplicating visible text, no static never-updated states). The AI Behavior Contract prefers **native HTML over ARIA**: the agent reaches for semantics first, and ARIA only where the platform has no native answer. More generated markup should not mean more broken markup.
 
 ---
 
