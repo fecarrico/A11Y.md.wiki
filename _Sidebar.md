@@ -19,4 +19,7 @@
 - [Operational Templates](Operational-Templates)
 - [Practical Examples](Practical-Examples)
 - [Reference Library](Reference-Library)
+
+### 🌍 Adoption & Community
 - [Evidence & Research](Evidence-and-Research)
+- [Project Gallery](Project-Gallery)
