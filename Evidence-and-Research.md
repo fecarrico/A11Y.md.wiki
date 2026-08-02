@@ -40,6 +40,18 @@
 
 ---
 
+## 🔬 Our own field failure (2026-08-01)
+
+The only evidence here that is not somebody else's: a documented failure of this standard, in a real project.
+
+- **What happened:** an agent applied A11Y.md v1.1.0 to a project for weeks. It followed Sections 0–6 well — no clickable divs, no unnamed controls, focus managed across routing, nothing depending on hue alone — generated and maintained `A11Y-DECISIONS.md`, and **never produced a `REPORT.md` or an `EXCEPTIONS.md`**. It then wrote a post-mortem of its own omission at the maintainer's request.
+- **The finding, verifiable in the standard's own text:** obligation was not the variable — the body said MUST about those files four times. **Placement and trigger were.** The artifact that existed was the only one named inside a rule of the AI Behavior Contract; the other two were named only in the Verification Workflow and the governance guide. Agents treat the contract as executable and everything else as reference material.
+- **Two compounding defects:** the core file listed the artifacts under *"Optional Templates"* while requiring them elsewhere; and the governance guide triggered the report *"in case of final delivery"* — a phase that a continuously delivered project never reaches.
+- **What changed:** [v1.2.0](https://github.com/fecarrico/A11Y.md/releases/tag/v1.2.0) added **Exception Memory** and **Release Evidence** as contract rules with event triggers, renamed the artifacts, separated `templates/` from lazy loading, added the *Artifacts Present* checkpoint, the headless-agent clause and the marking legend — and shipped [`lint-standard.py`](Static-Verification-Tools), which reports all four defects when run against the previous release.
+- **Honest limits:** the post-mortem is self-report by the agent that failed. The observable facts (missing files, an incorrect claim about compliance profiles) are solid; the causal narrative is a plausible reconstruction, not a measured cause. Every fix above is justified by defects in the document itself, independent of that narrative.
+
+> A standard that only measures other people's work has a blind spot where its own failures live. This entry exists so that this one is on the record.
+
 ## 📡 Further signals we track
 
 - **[Anthropic brings persistent memory to Claude Managed Agents](https://www.edtechinnovationhub.com/news/anthropic-brings-persistent-memory-to-claude-managed-agents-in-public-beta)** — mounted context files became a first-class industry paradigm; A11Y.md is that paradigm applied to accessibility.

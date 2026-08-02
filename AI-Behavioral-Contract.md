@@ -2,7 +2,7 @@
 
 Most accessibility initiatives focus on *what* the code should do. The **AI Behavioral Contract** in A11Y.md focuses on *how the AI should think* when generating code.
 
-It is a set of 11 deterministic constraints. Once A11Y.md is injected into the AI's context, this contract prevents the AI from falling into its natural tendency to optimize for speed and visual aesthetics at the expense of semantics and inclusion.
+It is a set of 13 deterministic constraints. Once A11Y.md is injected into the AI's context, this contract prevents the AI from falling into its natural tendency to optimize for speed and visual aesthetics at the expense of semantics and inclusion.
 
 ### 1. No Inference
 AI agents tend to be overly optimistic. If they see a `<div>` styled beautifully as a button, they might infer it is a button.
@@ -47,6 +47,23 @@ AI agents love a blank canvas. Ask for a confirmation dialog and they will happi
 Two implementations can both pass A11Y.md and axe and still diverge (different `role`, focus pattern, announcement wording) — twenty compliant modals, zero coherence.
 **The Constraint:** Choices between equally conformant alternatives (e.g., `alertdialog` vs `dialog` for a destructive confirmation) must be recorded in `A11Y-DECISIONS.md` — indexed by pattern, never by screen — and reused in later turns, so the project converges on one way of doing each pattern.
 
-### 11. Mode Awareness
+### 11. Exception Memory
+An accepted deviation that nobody wrote down is indistinguishable from a bug — and it never gets fixed, because nobody owns it.
+**The Constraint:** When knowingly accepting a violation of a WCAG SC at the target level, the AI must create or update `EXCEPTIONS.md` **in the same turn**, from the template, with risk owner, approver, tracking issue and expiry. An accepted-but-unrecorded exception is a contract violation, not a pending decision. (Relaxing a House Rule is a product decision — that belongs in `A11Y-DECISIONS.md`.)
+
+### 12. Release Evidence
+Rules 1–11 tell the AI how to write the code. This one makes it produce the proof — the only part that survives the AI's absence.
+**The Constraint:** Before any delivery to an end user (published build, deploy, shared artifact, tag), the AI must verify that a `REPORT.md` exists, came from the template, and is newer than the last interface change. If it does not exist, the AI must generate it or state explicitly that the delivery carries no conformance evidence.
+**Why the trigger is an event, not a phase:** a [field post-mortem](Evidence-and-Research) documented an agent waiting for a "final delivery" that a continuously delivered project never reaches. The report stayed perpetually one step away from being necessary.
+
+### 13. Mode Awareness
 AI agents often attempt to rewrite entire files to fix a single missing `aria-label`, destroying the developer's work.
-**The Constraint:** The AI must be mode-aware. When generating new code, it must apply all rules proactively as an architect. When reviewing existing code, it must act as a precise surgeon, suggesting targeted fixes without proposing total rewrites (unless the structural damage is classified as CRITICAL).
+**The Constraint:** The AI must be mode-aware. When generating new code, it must apply all rules proactively as an architect. When reviewing existing code, it must act as a precise surgeon, suggesting targeted fixes without proposing total rewrites (unless the structural damage is classified as CRITICAL). If an `EXCEPTIONS.md` exists, it must be consulted: an entry is a legitimate dispensation, but an expired one must be flagged as 🟠 HIGH technical debt.
+
+---
+
+## Where a rule belongs
+
+The same post-mortem produced a design principle for this standard: **agents treat this contract as executable and everything else as reference material.** The artifact that got produced was the only one named inside a rule here; the two named only in Section 7 and the governance guide were never created — even though the body said MUST about them four times.
+
+So: anything the AI must *do* belongs in this contract, with an explicit event trigger. Guides carry depth, never sole obligation.

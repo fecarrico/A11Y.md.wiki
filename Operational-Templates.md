@@ -4,6 +4,23 @@ A11Y.md provides three templates in the `templates/` folder: `REPORT.md`, `EXCEP
 
 These are not documentation files for you to read. They are **active process tools** meant to be integrated into your development lifecycle, acting as the bridge between the AI's generated code and human validation.
 
+> [!IMPORTANT]
+> **They are project artifacts, not optional extras** — versioned in the adopting project's repository, never gitignored. Until v1.2.0 the core file listed them under "Optional Templates" while four MUST rules elsewhere required them; that contradiction is [what caused a documented field failure](Evidence-and-Research), and the label is gone.
+>
+> Each has an **event trigger** in the [AI Behavioral Contract](AI-Behavioral-Contract), which is what makes the AI produce it: a decision taken (Decision Memory), an exception accepted (Exception Memory), a delivery shipped (Release Evidence). They are lifecycle context — the Lazy Context Loading rule that defers the `references/` guides explicitly does **not** apply to them.
+
+### The marking legend (REPORT.md)
+
+An empty checkbox is ambiguous: not verified, not applicable, or verified and failed? Ambiguity rewards marking whatever "is probably fine", and the report becomes fiction. Since v1.2.0 the template requires:
+
+`[x]` verified, with the evidence described beside it · `[!]` verified and **failed** · `[~]` partially verified, with what is missing written down · `[ ]` **not verified** — the reason must be written beside it.
+
+**Agents without a browser** must still produce the report, marking the checkpoints they cannot run and naming who must run them. A partial, honest report is evidence; a missing report is not. Status stays CONDITIONAL — never PASS — while any `[ ]` or `[!]` remains.
+
+### One living report, not one per publish
+
+The report tracks the **interface**, not the release count. If nothing changed since the last one, it stands. When the interface changes, update the date and revisit only the entries that change affects; human checkpoints (screen reader, colour simulator) keep their `[x]` and the date of the session that produced them.
+
 ## 1. REPORT.md (The QA Checklist)
 
 While the AI can generate accessible code, **accessibility ultimately requires human validation**. You cannot automate empathy or perceptual testing with 100% accuracy.

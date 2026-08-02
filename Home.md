@@ -30,8 +30,6 @@ The goal of this project is to be a living, breathing architecture. It relies on
 
 If you have ideas on how to improve the AI Behavioral Contract or the Reference Guides, your contributions and Pull Requests are deeply appreciated.
 
-Projects that shipped with A11Y.md in the loop are collected in the **[Project Gallery](Project-Gallery)** — the first entry is live, and submissions are open.
-
 ## Why use it?
 
 1. **Accessibility from Genesis:** Your AI agents are conditioned to prioritize semantic HTML and ARIA patterns before they even start writing styles.

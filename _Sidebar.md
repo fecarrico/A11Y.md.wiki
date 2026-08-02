@@ -19,7 +19,5 @@
 - [Operational Templates](Operational-Templates)
 - [Practical Examples](Practical-Examples)
 - [Reference Library](Reference-Library)
-
-### 🌍 Adoption & Community
+- [Static Verification Tools](Static-Verification-Tools)
 - [Evidence & Research](Evidence-and-Research)
-- [Project Gallery](Project-Gallery)
