@@ -6,6 +6,7 @@
 - [Compliance Profiles](Compliance-Profiles)
 - [AI Behavioral Contract](AI-Behavioral-Contract)
 - [Setup and Integration](Setup-and-Integration)
+- [Performance & Context Loading](Performance-&-Context-Loading)
 
 ### 🛠️ Framework & Technical Guidelines
 - [Applied POUR Framework](Applied-POUR-Framework)
@@ -20,4 +21,7 @@
 - [Practical Examples](Practical-Examples)
 - [Reference Library](Reference-Library)
 - [Static Verification Tools](Static-Verification-Tools)
+
+### 🌍 Proof & Adoption
+- [Project Gallery](Project-Gallery)
 - [Evidence & Research](Evidence-and-Research)
