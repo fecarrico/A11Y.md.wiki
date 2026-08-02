@@ -70,7 +70,10 @@ Third-party voices talking about A11Y.md — kept here both as a thank-you and a
 
 ### Press & newsletters
 
+- **[OZeWAI — Weekly Reading List, 27 July 2026](https://ozewai.org/blog/ozewai-news/weekly-reading-list-27-july-2026/)** — the Australian organisation for web accessibility and inclusion listed the project in its reading list. The one entry here from an **accessibility body** rather than a developer-news outlet.
 - **[Smashing Magazine — Smashing Newsletter #564](https://www.smashingmagazine.com/the-smashing-newsletter/smashing-newsletter-issue-564/)** (June 2026) — dedicated an item, *"Accessibility Context System"*, to the project: *"Felipe A. Carriço created A11Y.md, a context system for building accessible software by default."*
+- **[Frontend Focus #751](https://frontendfoc.us/issues/751)** (Cooper Press, 22 July 2026) — *"A11Y.md: A Context System for Building Accessible Software by Default — Integrates with your AI agents (Cursor, Claude, etc.), based on 'enforceable rules' aligned with WCAG guidelines."*
+- **[weeklyfoo #147](https://weeklyfoo.com/latest/)** (27 July 2026) — listed under 🧰 Tools: *"Context system giving AI agents enforceable accessibility rules aligned with WCAG."*
 - **[Jury Vetrov's Product Design Digest — April 2026](https://jvetrau.com/digest/2026-apr)** (in Russian) — listed under *Standards and best practices* as a context instruction file you load into an AI session so generated code stays accessible.
 - **[Design Fragments #131](https://letter.fenx.work/p/design-fragments-131-1)** (in Chinese) — recommended as a tool for following WCAG 2.2 AA and ADA *"from the first line of code"*.
 - **[en&lt;able&gt; — design & accessibility channel](https://desigram.ru/posts/346357)** (in Russian, via Desigram) — *"a ready-made context you load into Claude (or any other model) and it starts checking your layouts against WCAG 2.2."*
@@ -83,12 +86,15 @@ Third-party voices talking about A11Y.md — kept here both as a thank-you and a
 ### Curated lists & ecosystem maps
 
 - **[Frontend Dogma](https://frontenddogma.com/topics/accessibility/)** (Jens Oliver Meiert) — listed in the accessibility archive on **April 26, 2026 — the day the repository went public** — and later [shared on Bluesky](https://bsky.app/profile/frontenddogma.com/post/3mlyli5a2x42m).
+- **[jQueryScript — Weekly Collective #664](https://www.jqueryscript.net/blog/Weekly-Web-Design-Development-News-Collective-664.html)** (27 July 2026) — *"A context system for building accessible software by default."*
+- **[Muzli](https://www.instagram.com/p/DbBZuKXl8IJ/)** (@usemuzli) — the design-discovery platform featured it: *"Claude Open Source Program selected a Brazilian accessibility project called A11Y.md. by Felipe Carriço — now trending on Muzli Me."*
 - **[Radar — Diyor Khakimov](https://diyor.design/en/radar)** — catalogued under *Accessibility × AI* as a *"DESIGN.md-style context file that installs WCAG rules into AI coding agents so accessible HTML is the default output."*
 - **[ACCESSIBILITY.md — ecosystem comparison](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/COMPARISONS.md)** (Mike Gifford / CivicActions) — lists A11Y.md in its multi-project matrix as a *"persistent context protocol for AI-assisted accessibility"*, crediting its *"strong protocol framing and workflow/checklist orientation"*. The comparison frames the ecosystem's projects as complementary layers — a reading we share.
 
 ### Projects building on the convention
 
 - **[INCLUSION.md (Branon Eusebio)](https://www.branon.dev/projects/posts/inclusion-md)** (May 2026) — proposes a companion file for contextual and representational inclusion, citing A11Y.md as an established repository convention *"alongside CONTRIBUTING.md and AGENTS.md"* for shaping implementation correctness and agent behavior.
+- **open-design / `accessibility-baseline.md`** (Marco, Gitea) — cites A11Y.md as prior art it means to improve on, and the critique is worth reading: existing OSS a11y guidance for agents *"tends to inline a checklist of WCAG SCs without versioning the legal floor or specifying which constraints survive on iOS / Android / Flutter."* Half of that landed in [v1.1.0](https://github.com/fecarrico/A11Y.md/releases/tag/v1.1.0) — Platform Awareness and the native translation guide answer the platform half. Versioning the legal floor is a fair hit, and remains open.
 
 ---
 
