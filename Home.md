@@ -16,6 +16,12 @@ Anthropic introduced `CLAUDE.md` as a canonical file to give AI agents persisten
 
 By deliberately injecting `A11Y.md` into your AI agents (Cursor, Claude, Copilot, Gemini), you artificially create that canonical layer. You establish a universal governance that forces the AI to adhere to accessibility standards natively, from genesis.
 
+## What kind of thing is this?
+
+Most context packaged for AI agents is a **capability**: knowledge about *how to do X*, loaded when the task is X. A11Y.md is the other kind — a **constraint**. It answers *what may never be done, whatever is being built*, which is why it has to be in context before the agent knows what it is about to build. Nobody writes *"make this accessible"* and then ships a clickable div; they write *"build a signup form"*, and the div appears in the first generation.
+
+That distinction has practical consequences for how this standard is installed and why it isn't shipped as an on-demand skill. The argument is developed in **[Not every skill is a capability](https://dev.to/fecarrico/not-every-skill-is-a-capability-43n9)**, and taken to the Agent Skills specification as **[discussion #484](https://github.com/agentskills/agentskills/discussions/484)**.
+
 ## The Origin & The Author
 
 The project and its [founding manifesto](https://medium.com/ux-user-experience-design-em-portugues/a11y-md-acessibilidade-antes-de-qualquer-prompt-5c8778ccb310) were created by **Felipe A. Carriço** — a UX Design Specialist and AI Product Builder. 
