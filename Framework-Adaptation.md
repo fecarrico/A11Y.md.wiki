@@ -4,7 +4,7 @@ A significant pain point in modern frontend development is the sheer volume of j
 
 If an AI is fed a documentation guide written in React, it has a dangerous tendency to inject React-specific syntax (like `className` or `htmlFor`) into an Angular or Svelte repository, breaking the build.
 
-To solve this, A11Y.md includes **Rule 7 of the AI Behavioral Contract: Framework Adaptation**.
+To solve this, A11Y.md includes **Rule 8 of the AI Behavioral Contract: Framework Adaptation**.
 
 ## The AI as a Semantic Translator
 
@@ -47,4 +47,4 @@ It must extract the core accessibility logic (the ARIA roles, the focus manageme
 
 By enforcing this rule, A11Y.md ensures that accessibility patterns are universal, while the code implementation remains idiomatic to your project's ecosystem.
 
-> **Note:** Framework Adaptation covers **web** frameworks. On native platforms (iOS, Android, React Native, Flutter), Rule 8 of the Contract — **Platform Awareness** — takes over: web references become semantic intent to translate via `guide-platform-native.md`, never implementation to copy (no ARIA attributes or CSS pixels outside the web).
+> **Note:** Framework Adaptation covers **web** frameworks. On native platforms (iOS, Android, React Native, Flutter), Rule 9 of the Contract — **Platform Awareness** — takes over: web references become semantic intent to translate via `guide-platform-native.md`, never implementation to copy (no ARIA attributes or CSS pixels outside the web).

@@ -2,7 +2,7 @@
 
 Most accessibility initiatives focus on *what* the code should do. The **AI Behavioral Contract** in A11Y.md focuses on *how the AI should think* when generating code.
 
-It is a set of 13 deterministic constraints. Once A11Y.md is injected into the AI's context, this contract prevents the AI from falling into its natural tendency to optimize for speed and visual aesthetics at the expense of semantics and inclusion.
+It is a set of 14 deterministic constraints. Once A11Y.md is injected into the AI's context, this contract prevents the AI from falling into its natural tendency to optimize for speed and visual aesthetics at the expense of semantics and inclusion.
 
 ### 1. No Inference
 AI agents tend to be overly optimistic. If they see a `<div>` styled beautifully as a button, they might infer it is a button.
@@ -29,34 +29,39 @@ The "clickable div" is the most prevalent anti-pattern in AI-generated code.
 **The Constraint:** Before the AI ever adds an `onClick` event to a non-semantic element like `<div>` or `<span>`, it must stop, interrogate the structure, and propose replacing it with a native `<button>` or `<a>`. This acts as an internal circuit breaker for bad code.
 *Read more: [Anti-patterns & Protocol](Anti-patterns-and-Protocol)*
 
-### 7. Framework Adaptation
+### 7. Image Evidence
+An image the user pastes into the chat is where AI helpfulness turns dangerous: the agent writes `alt="hero image"` from the filename and moves on — a fabricated description that no linter will ever flag, because the attribute is present and non-empty.
+**The Constraint:** When the user supplies an image, the AI must resolve its text alternative *before* the image enters the code. If it can perceive the image (multimodal input or an image-reading tool in the environment), it classifies it — informative, functional, or decorative — and proposes the `alt` as a draft. If it cannot, it must request the description from the developer in the same turn. Fabricating an `alt` from a filename or silently defaulting to the empty `alt=""` are contract violations — declaring an image decorative is a decision, never a fallback — and an unresolved image blocks the Definition of Done.
+**Why the human stays in the loop by design:** the same photo can be decorative on one page and informative on another. Vision gives the AI the *content*; only the product context gives the *purpose*. So the final word is always human — the developer confirms both the classification and the wording. A11Y.md treats this the way it treats screen-reader validation: the machine prepares the evidence, the human establishes it.
+
+### 8. Framework Adaptation
 The A11Y.md reference guides use React/TSX as a baseline, but the AI must act as a semantic translator.
 **The Constraint:** The AI must transpose accessible patterns to the active project's framework (Vue, Angular, Svelte, vanilla JS) while preserving strict semantic equivalence. It cannot inject React code into an Angular project just because the documentation used React.
 *Read more: [Framework Adaptation](Framework-Adaptation)*
 
-### 8. Platform Awareness
+### 9. Platform Awareness
 The reference guides are web-first. Fed to an AI working on a native app, they produce dangerous hybrids — `aria-live` in SwiftUI, CSS pixels in Flutter — that compile to nothing or silently break assistive tech.
 **The Constraint:** The AI must identify the target platform *before* loading any reference. The normative layer of A11Y.md (Principle Zero, POUR, profiles, severity, governance) is platform-agnostic, but on native platforms (iOS, Android, React Native, Flutter) the web references must be read as **semantic intent to translate — never implementation to copy**. No ARIA attributes or CSS pixels outside the web. The `guide-platform-native.md` reference provides the translation table.
 *Read more: [Reference Library](Reference-Library)*
 
-### 9. Component Reuse
+### 10. Component Reuse
 AI agents love a blank canvas. Ask for a confirmation dialog and they will happily generate a brand-new modal — even if the project already ships a battle-tested, accessible one.
 **The Constraint:** Before generating any interactive component, the AI must check for an existing implementation in the project or its design system and extend it. Generating a parallel implementation of an existing pattern is a violation.
 
-### 10. Decision Memory
+### 11. Decision Memory
 Two implementations can both pass A11Y.md and axe and still diverge (different `role`, focus pattern, announcement wording) — twenty compliant modals, zero coherence.
 **The Constraint:** Choices between equally conformant alternatives (e.g., `alertdialog` vs `dialog` for a destructive confirmation) must be recorded in `A11Y-DECISIONS.md` — indexed by pattern, never by screen — and reused in later turns, so the project converges on one way of doing each pattern.
 
-### 11. Exception Memory
+### 12. Exception Memory
 An accepted deviation that nobody wrote down is indistinguishable from a bug — and it never gets fixed, because nobody owns it.
 **The Constraint:** When knowingly accepting a violation of a WCAG SC at the target level, the AI must create or update `EXCEPTIONS.md` **in the same turn**, from the template, with risk owner, approver, tracking issue and expiry. An accepted-but-unrecorded exception is a contract violation, not a pending decision. (Relaxing a House Rule is a product decision — that belongs in `A11Y-DECISIONS.md`.)
 
-### 12. Release Evidence
-Rules 1–11 tell the AI how to write the code. This one makes it produce the proof — the only part that survives the AI's absence.
+### 13. Release Evidence
+Rules 1–12 tell the AI how to write the code. This one makes it produce the proof — the only part that survives the AI's absence.
 **The Constraint:** Before any delivery to an end user (published build, deploy, shared artifact, tag), the AI must verify that a `REPORT.md` exists, came from the template, and is newer than the last interface change. If it does not exist, the AI must generate it or state explicitly that the delivery carries no conformance evidence.
 **Why the trigger is an event, not a phase:** a [field post-mortem](Evidence-and-Research) documented an agent waiting for a "final delivery" that a continuously delivered project never reaches. The report stayed perpetually one step away from being necessary.
 
-### 13. Mode Awareness
+### 14. Mode Awareness
 AI agents often attempt to rewrite entire files to fix a single missing `aria-label`, destroying the developer's work.
 **The Constraint:** The AI must be mode-aware. When generating new code, it must apply all rules proactively as an architect. When reviewing existing code, it must act as a precise surgeon, suggesting targeted fixes without proposing total rewrites (unless the structural damage is classified as CRITICAL). If an `EXCEPTIONS.md` exists, it must be consulted: an entry is a legitimate dispensation, but an expired one must be flagged as 🟠 HIGH technical debt.
 
