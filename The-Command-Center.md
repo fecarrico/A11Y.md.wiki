@@ -26,7 +26,7 @@ A 4-level taxonomy (CRITICAL, HIGH, MEDIUM, LOW) that the AI uses to weigh trade
 *Read more: [Severity Model](Severity-Model)*
 
 ## 2. AI Behavioral Contract
-This is the core innovation of A11Y.md. It is a set of 11 strict rules that govern *how* the AI should think. It prevents the AI from making dangerous inferences (like assuming a stylized `<div>` is accessible) and forces it to act as an architectural partner. Version 1.1.0 added three rules: **Platform Awareness** (identify the target platform before loading references — on native platforms, web references are semantic intent to translate, never implementation to copy), **Component Reuse** (extend the project's existing components instead of generating parallel ones), and **Decision Memory** (record choices between equally conformant alternatives in `A11Y-DECISIONS.md`, indexed by pattern).
+This is the core innovation of A11Y.md. It is a set of 17 strict rules that govern *how* the AI should think. It prevents the AI from making dangerous inferences (like assuming a stylized `<div>` is accessible) and forces it to act as an architectural partner. Version 1.1.0 added three rules: **Platform Awareness** (identify the target platform before loading references — on native platforms, web references are semantic intent to translate, never implementation to copy), **Component Reuse** (extend the project's existing components instead of generating parallel ones), and **Decision Memory** (record choices between equally conformant alternatives in `A11Y-DECISIONS.md`, indexed by pattern). Later versions added the evidence rules: **Exception Memory** and **Release Evidence** (1.2.0), **Image Evidence** (1.3.0) — each one firing on an event, never on a project phase. Version 1.5.0 added **Media Evidence**, plus **Cognitive Load** and **Conflicting Access Needs**, the first rules that fire on a *flow* rather than on an asset.
 *Read more: [AI Behavioral Contract](AI-Behavioral-Contract)*
 
 ## 3. Technical Standards (POUR)
@@ -49,13 +49,13 @@ When the AI faces an unmapped or highly complex component (charts, dynamic grids
 *Read more: [Anti-patterns & Protocol](Anti-patterns-and-Protocol)*
 
 ## 6. Anti-patterns
-An explicit blocklist of the most dangerous patterns in AI-generated code: clickable divs, leaked focus traps, placeholder-only labels, and reinventing complex components from scratch.
+An explicit blocklist of the most dangerous patterns in AI-generated code: clickable divs, leaked focus traps, placeholder-only labels, ARIA soup, text floating over background video, and reinventing complex components from scratch.
 *Read more: [Anti-patterns & Protocol](Anti-patterns-and-Protocol)*
 
 ## 7. Verification Workflow
-While A11Y.md is designed to generate accessible code from the start, it provides a 5-step "Definition of Done" that the AI and humans can use to validate the final output, ranging from automated linters to perceptual checks.
+While A11Y.md is designed to generate accessible code from the start, it provides an 8-step "Definition of Done" that the AI and humans can use to validate the final output, ranging from automated linters to perceptual checks.
 *Read more: [Governance & Compliance](Governance-and-Compliance) and [Operational Templates](Operational-Templates)*
 
 ## The Reference Hub
-Beyond its 8 numbered sections, A11Y.md acts as a dispatcher for 21 deep engineering guides that are loaded on-demand by the AI.
+Beyond its 8 numbered sections, A11Y.md acts as a dispatcher for 22 deep engineering guides that are loaded on-demand by the AI.
 *Read more: [Reference Library](Reference-Library)*

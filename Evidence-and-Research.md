@@ -52,6 +52,14 @@ The only evidence here that is not somebody else's: a documented failure of this
 
 > A standard that only measures other people's work has a blind spot where its own failures live. This entry exists so that this one is on the record.
 
+## 📏 Measuring what Principle Zero claims
+
+Principle Zero declares Task Completion the primary quality metric — and a standard that names a metric owes an instrument. The **Accessible Usability Scale (AUS)**, published by Fable, adapts the System Usability Scale for people using assistive technology: the same short questionnaire, revalidated with AT users, producing a comparable score instead of a pass/fail.
+
+It measures what conformance cannot. A screen can pass every Success Criterion and still take four times as long to operate with a screen reader; AUS is where that difference becomes a number. It complements the `REPORT.md` — the report says whether the barriers are gone, AUS says whether the task got easier.
+
+*Source: [Fable — Accessible Usability Scale](https://makeitfable.com/accessible-usability-scale/)*
+
 ## 📡 Further signals we track
 
 - **[Anthropic brings persistent memory to Claude Managed Agents](https://www.edtechinnovationhub.com/news/anthropic-brings-persistent-memory-to-claude-managed-agents-in-public-beta)** — mounted context files became a first-class industry paradigm; A11Y.md is that paradigm applied to accessibility.

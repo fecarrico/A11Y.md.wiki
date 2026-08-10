@@ -79,6 +79,14 @@ This approach minimizes permanent context usage while ensuring accessibility exp
 
 ---
 
+## Reachable is not discoverable
+
+Lazy loading has a failure mode that took until v1.5.0 to name. Telling the agent *"load the guide when the task involves that component"* assumes it can map the task to a filename. That assumption holds for `guide-modals.md`; it does not hold for a guide whose subject is not spelled out in its name, and it never holds for a component the agent does not know exists.
+
+The repository's linter had always checked that every guide was *reachable* — linked at least once from the core file. It had never checked that any of them stated **when** to open it. An audit of the 24 guides found 18 discoverable only through a domain list at the top of a POUR section, which is a category, not a trigger.
+
+**§2.1, the Loading Triggers map**, is the answer: one table, task keywords on the left, file on the right, plus the three templates with their events. The `triggers` check in `lint-standard.py` now enforces it — a new guide that lands in `references/` without a row in the map fails the lint, even though every older check passes.
+
 ## Why this architecture was chosen
 
 The goal of A11Y.md is **not** to become another large permanent system prompt.

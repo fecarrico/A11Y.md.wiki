@@ -2,9 +2,9 @@
 
 The core `A11Y.md` file is the command center, but it cannot contain the specific ARIA logic for every single component in existence. That is why the project includes a massive **Reference Library**.
 
-Currently containing **21 engineering guides** (`guide-*.md`), this library is an actionable, code-ready database of accessibility protocols.
+Currently containing **24 engineering guides** (`guide-*.md`), this library is an actionable, code-ready database of accessibility protocols.
 
-## The Taxonomy of the 21 Guides
+## The Taxonomy of the 24 Guides
 
 To manage complexity, the library is divided into four logical domains:
 
@@ -18,14 +18,17 @@ Focused on expected behavior (keyboard, ARIA roles, focus management) based on t
 - `guide-autocomplete.md` — Comboboxes, aria-activedescendant, aria-controls.
 - `guide-tooltips-popovers.md` — Popover API, hover timeout, aria-describedby.
 - `guide-tables.md` — Complex data grids, associated headers (scope).
+- `guide-consent-banners.md` — Cookie and consent notices: modal vs non-modal, focus not obscured, accept/reject parity, third-party CMPs.
 
 ### Domain 2: Interface Patterns & Experience
 Lidando com a macro-escala de como o usuário navega e percebe o conteúdo.
 - `guide-navigation.md` — Landmarks (`<nav>`, `<main>`), skip links.
-- `guide-content-interaction.md` — Microcopy, timeouts, media alternatives.
+- `guide-content-interaction.md` — Microcopy, timeouts, sensory language.
+- `guide-media.md` — Time-based media: captions and audio description, background video, autoplay, parallax, text over moving media.
 - `guide-visual-perception.md` — Colors, contrasts (APCA/WCAG), color blindness rules.
 - `guide-images.md` — Alt text heuristics (decorative vs informative vs complex).
 - `guide-responsive-mobile.md` — Text resize up to 200% (SC 1.4.4), reflow at 320 CSS px ≈ 400% zoom (SC 1.4.10), touch targets.
+- `guide-cognitive.md` — Cognitive accessibility: accessible authentication, redundant entry, consistent help, text spacing, timing, plain language, and the protocol for conflicting access needs.
 
 ### Domain 3: Dynamic & Modern Patterns
 Focused on Single Page Applications (SPAs) and rich interactions that typically break screen readers.
@@ -45,7 +48,7 @@ Guides geared towards software architecture, accessibility DevOps, and auditing.
 
 ## Lazy Context Loading in Action
 
-If you ask your AI to *"Build a DataGrid with drag & drop and infinite pagination"*, you do not want it to load all 21 guides into its memory. Doing so would bloat the prompt, waste tokens, and confuse the AI.
+If you ask your AI to *"Build a DataGrid with drag & drop and infinite pagination"*, you do not want it to load all 24 guides into its memory. Doing so would bloat the prompt, waste tokens, and confuse the AI.
 
 Because of **Rule 2 of the AI Behavioral Contract (Lazy Context Loading)**, the AI is programmed to manage its own context. It will surgically search your repository and load only:
 1. `A11Y.md` (The core rules)

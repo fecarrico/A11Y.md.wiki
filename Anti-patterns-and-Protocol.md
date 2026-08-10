@@ -55,6 +55,35 @@ Div soup had a sequel. The [WebAIM Million 2026](https://webaim.org/projects/mil
 
 **The Rule:** *No ARIA is better than bad ARIA.* ARIA is the fallback for gaps in native semantics (per the W3C's [First Rule of ARIA Use](https://www.w3.org/TR/using-aria/#rule1)) — the agent must reach for the native element first, and justify every ARIA attribute it adds.
 
+## Text over Video
+**The Violation:** A headline sitting directly on top of a background video.
+
+```jsx
+// ❌ HIGH VIOLATION — contrast that changes frame by frame
+<section className="hero">
+  <video autoPlay loop muted src="/hero.mp4" />
+  <h1 className="hero__title">Ship accessible software</h1>
+</section>
+```
+
+**Why it fails, and why nobody notices:** axe measures the text against the container's *computed* background — which is transparent — never against the pixels the user is actually looking at. The check passes on every frame, including the ones where the ratio drops below 2:1. It is the same class of failure as the silent `alt=""`: conformant to every tool, broken for the user. The `autoPlay` in the markup adds a second one — it cannot be vetoed by `prefers-reduced-motion`, and the loop has no pause mechanism (SC 2.2.2, Level A).
+
+**The Solution:** an opaque or high-opacity layer (scrim) between the media and the text, with the contrast measured against *that layer* in the composited worst case — the lightest frame seen through the scrim. Autoplay is granted by script so the motion preference can veto it before a frame moves, and the loop gets a pause control. `text-shadow` alone is a fix for the reviewer, not for the user: it changes perceived legibility without changing the measurable ratio.
+
+*Read more: [Time-Based Media & Motion](Reference-Library)*
+
+## Nullified Alt
+
+An image with a perfectly written `alt` and `aria-hidden="true"` sitting beside it. The attribute is present, non-empty and descriptive, so every automated checker passes — and the screen reader never sees the image at all, because `aria-hidden` removed it from the accessibility tree first.
+
+**The Constraint:** never apply `aria-hidden="true"` to an image carrying a non-empty `alt`, nor `role="presentation"` to an informative image. If the image is decorative, the markup is `alt=""` — a human-confirmed decision under Image Evidence. If it is informative, it cannot be hidden. This is the same class of failure as the silent `alt=""` and text over video: conformant to every tool, broken for the user.
+
+## Accessibility Overlays
+
+Asked to "make this site accessible", an agent with no constraint reaches for the cheapest-looking answer: an overlay widget, an accessibility toolbar, a remediation script injected in one line.
+
+**The Constraint:** overlays are never the answer to a violation. They do not fix the DOM that produced the barrier — they add a layer that frequently conflicts with the assistive technology the person has already configured and paid for. The IAAP and the European Disability Forum hold this position publicly, and the European Commission records that overlays do not guarantee compliance with European legislation. The fix belongs in the code that created the problem.
+
 ## Placeholder Labels
 **The Violation:** Using the `placeholder` attribute as the only label for an input field.
 ```jsx
@@ -69,7 +98,7 @@ Div soup had a sequel. The [WebAIM Million 2026](https://webaim.org/projects/mil
 
 # The Complex Component Protocol
 
-What happens when you need to build a highly exotic component (like a multi-axis data visualization chart) that isn't covered by the 21 reference guides?
+What happens when you need to build a highly exotic component (like a multi-axis data visualization chart) that isn't covered by the 22 reference guides?
 
 The AI is explicitly forbidden from "guessing" or hallucinating a solution. It must follow a strict 4-step protocol:
 
