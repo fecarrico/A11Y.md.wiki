@@ -52,6 +52,27 @@ The only evidence here that is not somebody else's: a documented failure of this
 
 > A standard that only measures other people's work has a blind spot where its own failures live. This entry exists so that this one is on the record.
 
+## 🧪 The first independent test of this standard (2026-06-16)
+
+Everything else on this page is either third-party research or our own failure. This is the one entry where somebody took the standard and measured it.
+
+**[a11y-md-ai-test](https://github.com/mjepis7/a11y-md-ai-test)**, by **Maria Eduarda Iwashita** (dev intern at Taqtile, University of São Paulo), published in June against a pre-1.0.0 version — and found by us only two months later.
+
+The method is the reason it counts: an **A/B design with a blind baseline session** to keep the experimenter from biasing the unguided output, Claude Opus generating React UI, and evaluation through four independent paths — axe-core, Lighthouse, manual keyboard testing and VoiceOver. Two scenarios, deliberately at different levels of complexity.
+
+**The finding we did not have:** the gain scales with component complexity. On a simple checkout the two versions are near-parity (Lighthouse 16/16 vs 17/17). On an orders panel, the unguided baseline broke **five of six keyboard scenarios** — autocomplete operable by click only, a sortable table without `aria-sort`, tabs without arrow navigation, an actions menu with no accessible name, a modal with no Esc and no focus trap, and status badges at 2.4:1 contrast. That answers "is this worth it?" far more honestly than we had been answering it.
+
+**The cost is in the study too:** ~607 lines of code became ~1185.
+
+**And the guided version still shipped one critical bug** — an `aria-controls` pointing at an id that did not exist, because two components each called `useId()`. Both components were individually correct; the reference between them was not, and it passed axe *and* Lighthouse. That became the **Orphaned ARIA Reference** anti-pattern in [v1.6.0](https://github.com/fecarrico/A11Y.md/releases/tag/v1.6.0).
+
+Her conclusion is the one this project wants to be held to:
+
+> *"O A11Y.md eleva muito a qualidade do código — mas não substitui a verificação."*
+> (A11Y.md raises code quality a great deal — but it does not replace verification.)
+
+A lever, not a guarantee. A standard that advertised itself as a guarantee would be lying, and having that confirmed from outside is worth more than a triumphant result would have been.
+
 ## 📏 Measuring what Principle Zero claims
 
 Principle Zero declares Task Completion the primary quality metric — and a standard that names a metric owes an instrument. The **Accessible Usability Scale (AUS)**, published by Fable, adapts the System Usability Scale for people using assistive technology: the same short questionnaire, revalidated with AT users, producing a comparable score instead of a pass/fail.
@@ -78,6 +99,7 @@ Third-party voices talking about A11Y.md — kept here both as a thank-you and a
 
 ### Press & newsletters
 
+- **[Orange — Accessibility watch, June–July 2026](https://github.com/Orange-OpenSource/a11y-guidelines/blob/main/src/en/articles/watch-june-july-2026.md)** — the French telecom operator, which publishes its own mobile and web accessibility guidelines, listed the project in its editorial watch (also in [French](https://github.com/Orange-OpenSource/a11y-guidelines/blob/main/src/fr/articles/veille-juin-juillet-2026.md)), under the AI section and framed as *"a safeguard for development using AI agents"* — alongside Tink, an ACM paper on AI-generated versus designer-made UIs, and Aaron Gustafson. The second entry here from an organisation whose day job is accessibility rather than developer news.
 - **[OZeWAI — Weekly Reading List, 27 July 2026](https://ozewai.org/blog/ozewai-news/weekly-reading-list-27-july-2026/)** — the Australian organisation for web accessibility and inclusion listed the project in its reading list. The one entry here from an **accessibility body** rather than a developer-news outlet.
 - **[Smashing Magazine — Smashing Newsletter #564](https://www.smashingmagazine.com/the-smashing-newsletter/smashing-newsletter-issue-564/)** (June 2026) — dedicated an item, *"Accessibility Context System"*, to the project: *"Felipe A. Carriço created A11Y.md, a context system for building accessible software by default."*
 - **[Frontend Focus #751](https://frontendfoc.us/issues/751)** (Cooper Press, 22 July 2026) — *"A11Y.md: A Context System for Building Accessible Software by Default — Integrates with your AI agents (Cursor, Claude, etc.), based on 'enforceable rules' aligned with WCAG guidelines."*
@@ -102,7 +124,7 @@ Third-party voices talking about A11Y.md — kept here both as a thank-you and a
 ### Projects building on the convention
 
 - **[INCLUSION.md (Branon Eusebio)](https://www.branon.dev/projects/posts/inclusion-md)** (May 2026) — proposes a companion file for contextual and representational inclusion, citing A11Y.md as an established repository convention *"alongside CONTRIBUTING.md and AGENTS.md"* for shaping implementation correctness and agent behavior.
-- **open-design / `accessibility-baseline.md`** (Marco, Gitea) — cites A11Y.md as prior art it means to improve on, and the critique is worth reading: existing OSS a11y guidance for agents *"tends to inline a checklist of WCAG SCs without versioning the legal floor or specifying which constraints survive on iOS / Android / Flutter."* Half of that landed in [v1.1.0](https://github.com/fecarrico/A11Y.md/releases/tag/v1.1.0) — Platform Awareness and the native translation guide answer the platform half. Versioning the legal floor is a fair hit, and remains open.
+- **[open-design / `craft/accessibility-baseline.md`](https://github.com/nexu-io/open-design)** — the open-source Claude Design alternative (⭐ 85k, 10k forks; the citation travels into the forks too). Lists A11Y.md as prior art it means to improve on, and the critique was worth reading: existing OSS a11y guidance for agents *"tends to inline a checklist of WCAG SCs without versioning the legal floor or specifying which constraints survive on iOS / Android / Flutter."* Written 2026-05-06, and **both halves have since closed** — the platform half in [v1.1.0](https://github.com/fecarrico/A11Y.md/releases/tag/v1.1.0) (Platform Awareness plus the native translation guide), the legal floor in [v1.5.0](https://github.com/fecarrico/A11Y.md/releases/tag/v1.5.0) (WCAG-EM as a conditional audit track, ABNT NBR 17225 alongside ADA, EAA, EN 301 549 and Section 508). Raised with the maintainers in [issue #6875](https://github.com/nexu-io/open-design/issues/6875); they agreed the paragraph is stale and will revisit it. A critique that names a specific gap is the most useful kind of mention on this page — two releases answered this one.
 
 ---
 
