@@ -72,6 +72,16 @@ Div soup had a sequel. The [WebAIM Million 2026](https://webaim.org/projects/mil
 
 *Read more: [Time-Based Media & Motion](Reference-Library)*
 
+## Orphaned ARIA Reference
+
+An `aria-controls` that points nowhere. The attribute is spelled correctly, the value looks like an id, and the element it names does not exist — so the screen reader follows the pointer into nothing.
+
+This is the **inverse** of ARIA Soup: there the problem is ARIA added where native semantics already sufficed; here the ARIA is syntactically perfect and empty at the destination. And the cause is rarely inside a component. It sits *between* two of them: each side calls its framework's id generator (`useId()` in React, its equivalents elsewhere), both are individually correct, and the reference is built from a value the other side never received.
+
+**The Constraint:** when a relationship attribute crosses a component boundary, the id is generated on one side and passed explicitly to the other — never generated twice.
+
+**Why it earns its own entry:** this one was found in the field, in the *guided* output, by [an independent A/B test](https://github.com/mjepis7/a11y-md-ai-test) — and it passed both axe and Lighthouse, because neither resolves a reference across components. It belongs to the same family as the silent `alt=""` and text over video: conformant to every tool, broken for the person.
+
 ## Nullified Alt
 
 An image with a perfectly written `alt` and `aria-hidden="true"` sitting beside it. The attribute is present, non-empty and descriptive, so every automated checker passes — and the screen reader never sees the image at all, because `aria-hidden` removed it from the accessibility tree first.
