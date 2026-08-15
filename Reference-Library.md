@@ -14,7 +14,7 @@ Focused on expected behavior (keyboard, ARIA roles, focus management) based on t
 - `guide-forms.md` — Inputs, validations, explicit label binding.
 - `guide-modals.md` — Native dialogs, focus trapping.
 - `guide-tabs-accordion.md` — Hidden panels, aria-expanded, arrow key navigation.
-- `guide-carousels-sliders.md` — Pause controls, navigation buttons, aria-roledescription.
+- `guide-carousels-sliders.md` — Auto-advance as *the* problem: pause first in tab order, rotation stops on focus, off-screen slides `inert`, auto-rotation never announced.
 - `guide-autocomplete.md` — Comboboxes, aria-activedescendant, aria-controls.
 - `guide-tooltips-popovers.md` — Popover API, hover timeout, aria-describedby.
 - `guide-tables.md` — Complex data grids, associated headers (scope).
@@ -36,10 +36,10 @@ Lidando com a macro-escala de como o usuário navega e percebe o conteúdo.
 
 ### Domain 3: Dynamic & Modern Patterns
 Focused on Single Page Applications (SPAs) and rich interactions that typically break screen readers.
-- `guide-toasts-notifications.md` — `aria-live` polite vs assertive.
-- `guide-drag-drop.md` — Keyboard operability for drag & drop (reordering shortcuts).
-- `guide-infinite-scroll.md` — Using "Load More" buttons instead of auto-fetching for keyboard users.
-- `guide-loading-skeleton.md` — Announcing "busy" states during skeleton screen rendering.
+- `guide-toasts-notifications.md` — A toast the user cannot perceive, reach or outlive was never sent: status vs alert, no focus stealing, nothing actionable on a timer.
+- `guide-drag-drop.md` — Dragging is a shortcut, never the mechanism (SC 2.5.7): the grab/move/drop keyboard model, three announcements, single-pointer alternative.
+- `guide-infinite-scroll.md` — "Load more" as the accessible default: the fleeing footer, focus on new content, recoverable position, `role="feed"`.
+- `guide-loading-skeleton.md` — A loading state is a promise: one status in, one out, skeletons as scenery — and JS-gated content, the loading state that never resolves.
 - `guide-generative-ui.md` — Chat and streaming model output: why streaming and live regions are natural enemies, the conversation as `role="log"`, stop generating, and UI a model assembles at runtime — markup no code review ever sees.
 
 ### Domain 4: Governance, Architecture & Compliance
