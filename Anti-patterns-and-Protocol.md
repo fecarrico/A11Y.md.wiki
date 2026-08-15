@@ -108,7 +108,7 @@ Asked to "make this site accessible", an agent with no constraint reaches for th
 
 # The Complex Component Protocol
 
-What happens when you need to build a highly exotic component (like a multi-axis data visualization chart) that isn't covered by the 22 reference guides?
+What happens when you need to build a component no pattern covers — nothing in the §2.1 loading map matches it, and the APG has no equivalent? (A multi-axis chart used to be the example here; it has had its own guide since 1.7.0. The protocol is for what the 29 guides genuinely do not reach.)
 
 The AI is explicitly forbidden from "guessing" or hallucinating a solution. It must follow a strict 4-step protocol:
 
