@@ -4,6 +4,20 @@
 
 ---
 
+## 🔬 The A11Y.md Efficacy Benchmark (first-party, 2026)
+
+- **What it is:** Two preregistered studies by this project measuring whether A11Y.md changes what AI agents build — 400 component generations under four conditions (bare, "make it accessible", an active placebo, A11Y.md itself) plus 30 whole-journey builds by real agents. Instruments frozen by hash before any data collection, blinded human adjudication, every deviation in dated public journals. First-party evidence, measured with the same skepticism we apply to everyone else's numbers.
+- **Link:** [Full report (pt-BR)](https://fecarrico.github.io/a11ymd/estudo/) · [Registration, Study 1 (OSF)](https://osf.io/pg6r5) · [Registration, Study 2 (OSF)](https://osf.io/mqs7x) · [Dataset (DOI)](https://doi.org/10.5281/zenodo.22073025)
+- **Main findings:**
+  - Against the **placebo** (a size- and mechanics-matched performance standard): **one third the rate of serious violations** (IRR 0.34, 95% CI 0.18–0.66). Content beats form.
+  - Against **"make it accessible"**: machine-detectable violations **not statistically separable** — consistent with prior literature. The differential value lives where checkers do not reach.
+  - **Process emerges:** 10 of 10 A11Y.md journeys produced a verification report *and* a decision log spontaneously — 0 of 20 without it, the generic-phrase journeys included.
+  - **Real agents, three vendors:** 25 of 27 fully clean pages with A11Y.md versus 10 of 27 bare.
+  - **Honest costs and misses, published:** 1.4–2× more fresh tokens per screen; the registered consistency ruler did not favor the file; four instrument defects found — all by human contact with the artifacts — and dual-reported.
+- **What A11Y.md does about it:** The findings became the roadmap. Contrast moves from model reasoning to deterministic tooling; guides will prefer native HTML over composite ARIA, with a kill criterion (the near-miss class must disappear, not be patched); the consistency ruler v2 ships with a preregistered hierarchy. The full report carries every table, figure and limitation.
+
+---
+
 ## 📊 The WebAIM Million (2026 edition)
 
 - **What it is:** The largest recurring accessibility survey on the web — an automated evaluation of the top 1,000,000 home pages, run annually by WebAIM since 2019.
