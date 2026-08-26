@@ -6,6 +6,8 @@ Welcome to the **A11Y.md** Wiki! This project was born from a simple realization
 
 **A11Y.md flips this paradigm. It is a persistent context architecture.** Its goal is to ensure that accessibility is in the DNA of your project *before the very first prompt*.
 
+> **📌 Now at [v2.0.0](https://github.com/fecarrico/A11Y.md/releases/tag/v2.0.0) — the post-benchmark milestone.** Every major change traces to a number in the project's [preregistered studies](Evidence-and-Research): deterministic contrast tooling, the ABNT NBR 17225 mapping, a pioneer guide for automatic Libras translators, the agentic-web layer, and an evidence-gated token diet that paid for all of it. Announcement: [discussion #68](https://github.com/fecarrico/A11Y.md/discussions/68).
+
 ## The Provocation: Why isn't accessibility canonical?
 
 Anthropic introduced `CLAUDE.md` as a canonical file to give AI agents persistent context on *how* to write code for a specific project. We treat linting configurations and code style guidelines as canonical truths that live in the root of our repositories. 

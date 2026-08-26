@@ -37,6 +37,15 @@ Exit code is `1` on errors, `0` on warnings only.
 
 Vendoring the script into your own repository is equally valid, and gives you a reviewable diff when you upgrade.
 
+## `contrast-check.py` — deterministic WCAG contrast *(since v2.0.0)*
+
+```bash
+python3 contrast-check.py --bg '#121212' '#f2f2f2' '#5a5a5a'   # verdict per pair; exits non-zero on failure
+python3 contrast-check.py --css styles.css --page-bg '#fff'     # triage: full pair matrix, never gates
+```
+
+Born from the project's own benchmark: contrast was the failure present in every condition of Study 2 — and it is arithmetic, so the standard now says **computed, never estimated**. Pair mode gates CI against the Standard/Shield floors; CSS mode extracts every color literal (alpha composited) and flags failing pairs as triage. The rendered-page check in `REPORT.md` remains mandatory.
+
 ## `lint-standard.py` — for maintaining the standard itself
 
 Checks parity between `docs/en` and `docs/pt-BR` (file list, headings, contract rule count), orphaned reference guides, broken relative links, phase triggers that never fire in continuous delivery, and any label calling the project artifacts optional.

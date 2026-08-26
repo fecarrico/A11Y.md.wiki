@@ -14,6 +14,7 @@
   - **Process emerges:** 10 of 10 A11Y.md journeys produced a verification report *and* a decision log spontaneously — 0 of 20 without it, the generic-phrase journeys included.
   - **Real agents, three vendors:** 25 of 27 fully clean pages with A11Y.md versus 10 of 27 bare.
   - **Honest costs and misses, published:** 1.4–2× more fresh tokens per screen; the registered consistency ruler did not favor the file; four instrument defects found — all by human contact with the artifacts — and dual-reported.
+- **What became of it:** the findings shipped as **[v2.0.0](https://github.com/fecarrico/A11Y.md/releases/tag/v2.0.0)** — deterministic contrast tooling, the palette-definition trigger, the Half-Climbed ARIA Ladders kill rule, hardened double governance. Round 2 of the benchmark will freeze that tree by hash and test the diet and the ladder class in public.
 - **What A11Y.md does about it:** The findings became the roadmap. Contrast moves from model reasoning to deterministic tooling; guides will prefer native HTML over composite ARIA, with a kill criterion (the near-miss class must disappear, not be patched); the consistency ruler v2 ships with a preregistered hierarchy. The full report carries every table, figure and limitation.
 
 ---

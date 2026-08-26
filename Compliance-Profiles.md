@@ -18,6 +18,10 @@ Each profile mixes two layers: **WCAG Success Criteria** at its target level (ci
 - **Use Cases:** The default configuration. Commercial SaaS, online stores, production-ready web apps.
 - **The Rules:** The perfect balance between modern aesthetics and strict inclusion. 4.5:1 contrast for text, 3:1 for UI elements (SC 1.4.3, 1.4.11). Touch targets of at least 24x24px — the AA normative floor (SC 2.5.8) — with a 44x44px House Rule† design target (Apple HIG / Material norm). Standard ARIA patterns.
 
+## 🇧🇷 Brazil mapping (ABNT NBR 17225) — since v2.0.0
+
+When the product serves Brazil, the declared profile also states its NBR 17225:2025 level: **Standard (AA) ≈ regular** (all 96 requirements — declared equivalent to WCAG 2.2 A+AA) and **Shield (AAA) ≈ plena** (requirements + all 50 recommendations, each unmet one carrying a reasonable justification in `EXCEPTIONS.md`). Details and the Annex A critical-items checklist live in [Governance & Compliance](Governance-and-Compliance).
+
 ## 🚀 The Launchpad Profile (A) — The Tactical MVP
 - **Target Standard:** WCAG 2.2 A
 - **Use Cases:** Rapid MVPs, internal tools, early-stage prototypes.

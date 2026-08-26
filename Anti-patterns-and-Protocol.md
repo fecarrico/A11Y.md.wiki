@@ -94,6 +94,14 @@ Asked to "make this site accessible", an agent with no constraint reaches for th
 
 **The Constraint:** overlays are never the answer to a violation. They do not fix the DOM that produced the barrier — they add a layer that frequently conflicts with the assistive technology the person has already configured and paid for. The IAAP and the European Disability Forum hold this position publicly, and the European Commission records that overlays do not guarantee compliance with European legislation. The fix belongs in the code that created the problem.
 
+## Half-Climbed ARIA Ladders *(since v2.0.0)*
+
+When native HTML resolves the interaction, no composite ARIA pattern should be attempted — a navigation of plain links needs no `role` at all. When a composite APG pattern is genuinely needed, it ships **complete** (every required attribute, state and keyboard behavior) **or not at all**: an incomplete composite announces capabilities that do not work, which is worse than the native fallback. The rule comes straight from the benchmark's mechanism finding: nearly all remaining violations in the guided arm were one half-climbed pattern replicated site-wide.
+
+## Machine-Only Content Doors *(since v2.0.0)*
+
+A parallel machine-facing version of the interface or content — an "agent view", llms.txt-style flattened text, cloaked markup — is never the answer to agent operability or to accessibility. Parallel versions drift, and the flattened copy strips the headings, landmarks and states assistive technology needs. One canonical, accessible interface; an *additional* action layer (WebMCP-style) may complement it, never replace it. Context: [the agentic web guide](https://github.com/fecarrico/A11Y.md/blob/main/docs/en/references/guide-agentic-web.md).
+
 ## Placeholder Labels
 **The Violation:** Using the `placeholder` attribute as the only label for an input field.
 ```jsx
