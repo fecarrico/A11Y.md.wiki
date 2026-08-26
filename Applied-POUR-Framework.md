@@ -7,7 +7,7 @@ When the AI generates code governed by A11Y.md, it is constrained by these appli
 ## 1. Perceivable
 *The AI is instructed that users must be able to perceive the interface.*
 
-> *Lazy References: [Images](references/guide-images.md) | [Time-Based Media & Motion](references/guide-media.md) | [Content & Timing](references/guide-content-interaction.md)*
+> *Lazy References: [Images](references/guide-images.md) | [Time-Based Media & Motion](references/guide-media.md)*
 
 - **Contrast Mathematics:** The AI enforces a minimum contrast ratio of 4.5:1 for text and 3:1 for UI elements. Furthermore, it is instructed to prioritize real luminance difference over mere hue changes.
 - **Functional Alt Text:** The AI is strictly forbidden from generating `alt="image of..."`. It is trained to describe the *conclusion* of informative images, the *action* of functional images, and leave decorative images empty (`alt=""`). When the image comes from the *user* — a pasted screenshot, an uploaded asset — the [Image Evidence](AI-Behavioral-Contract) rule takes over: the AI perceives and classifies the image when it can, requests a description when it cannot, and always hands the final `alt` to the developer as a draft to confirm. The empty `alt=""` is a human-confirmed decision, never a fallback.
@@ -27,7 +27,7 @@ When the AI generates code governed by A11Y.md, it is constrained by these appli
 ## 3. Understandable
 *The AI is instructed to make interactions predictable and clear.*
 
-> *Lazy References: [Forms & Errors](references/guide-forms.md) | [Cognitive Accessibility](references/guide-cognitive.md) | [Content & Microcopy](references/guide-content-interaction.md)*
+> *Lazy References: [Forms & Errors](references/guide-forms.md) | [Cognitive Accessibility](references/guide-cognitive.md)*
 
 - **Nothing to remember, nothing to retype:** WCAG 2.2 added three Level A/AA criteria for cognition, and they are the ones generated code ignores most. Authentication must not require a cognitive function test (SC 3.3.8) — blocking paste on a password field is the single most common regression, because it forces memorization back onto the user. Information already given in the same process must not be requested again (SC 3.3.7). And where a help mechanism exists across pages, it stays in the same relative position (SC 3.2.6).
 

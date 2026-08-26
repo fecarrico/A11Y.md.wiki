@@ -24,8 +24,9 @@ Focused on expected behavior (keyboard, ARIA roles, focus management) based on t
 
 ### Domain 2: Interface Patterns & Experience
 Lidando com a macro-escala de como o usuário navega e percebe o conteúdo.
-- `guide-navigation.md` — Landmarks (`<nav>`, `<main>`), skip links.
-- `guide-content-interaction.md` — Microcopy, timeouts, sensory language.
+- `guide-navigation.md` — Landmarks, skip links, link purpose, headings, breadcrumbs.
+- `guide-sign-language-br.md` — Libras translators (Hand Talk/VLibras), sign-language window, avatar limits.
+- `guide-agentic-web.md` — How AI agents read pages; the overlap with accessibility, the two traps.
 - `guide-media.md` — Time-based media: captions and audio description, background video, autoplay, parallax, text over moving media.
 - `guide-visual-perception.md` — Colors, contrasts (APCA/WCAG), color blindness rules.
 - `guide-images.md` — Alt text heuristics (decorative vs informative vs complex).
