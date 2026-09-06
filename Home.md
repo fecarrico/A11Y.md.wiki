@@ -6,7 +6,7 @@ Welcome to the **A11Y.md** Wiki! This project was born from a simple realization
 
 **A11Y.md flips this paradigm. It is a persistent context architecture.** Its goal is to ensure that accessibility is in the DNA of your project *before the very first prompt*.
 
-> **📌 Now at [v2.0.0](https://github.com/fecarrico/A11Y.md/releases/tag/v2.0.0) — the post-benchmark milestone.** Every major change traces to a number in the project's [preregistered studies](Evidence-and-Research): deterministic contrast tooling, the ABNT NBR 17225 mapping, a pioneer guide for automatic Libras translators, the agentic-web layer, and an evidence-gated token diet that paid for all of it. Announcement: [discussion #68](https://github.com/fecarrico/A11Y.md/discussions/68).
+> **📌 Now at [v2.0.1](https://github.com/fecarrico/A11Y.md/releases/tag/v2.0.1) — the consequence release.** Study 3, the project's third [preregistered study](Evidence-and-Research), put v2.0.0 on trial against v1.8.0: they tied at the automatic ruler's ceiling, the hardest registered criterion failed on both sides — and the pre-written consequence shipped, with Section 6 now naming the one mold that survived both versions. What did not tie: accountability, 19/19 journeys with the standard against 0/20 without. Announcement: [discussion #89](https://github.com/fecarrico/A11Y.md/discussions/89).
 
 ## The Provocation: Why isn't accessibility canonical?
 
