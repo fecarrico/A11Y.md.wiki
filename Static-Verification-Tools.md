@@ -22,6 +22,10 @@ python3 verify-a11y.py [PROJECT_DIR] [--src SUBDIR] [--warn-only]
 | `report-status` | report claiming PASS while carrying `[ ]`, `[~]` or `[!]` checkpoints |
 | `exceptions` | entries without risk owner, approver, tracking issue or expiry — and expired ones |
 | `gitignore` | project artifacts excluded from version control |
+| `independence` | report with no *Verification Independence* field, or claiming PASS on `self-reported` |
+| `gate-declared` | no *Static gate* field, PASS declared while the run finds errors, NOT RUN declared while running |
+| `contrast-evidence` | every contrast pair recorded in the report is **recomputed** with the WCAG formula — a ratio that does not match, or a ✅ below its floor, fails |
+| `clickable-div` · `placeholder-label` · `half-climbed-aria` · `aria-soup` · `nullified-alt` · `orphaned-aria` · `overlay` | the Section 6 anti-patterns a text search can catch and axe cannot see: handlers in source (React, Vue, Svelte, Angular), placeholder as the only label, `tablist` without `tab`, redundant roles, `alt` cancelled by `aria-hidden`, overlay vendor scripts |
 | source scan | clickable divs, positive `tabindex`, `outline: none`, redundant ARIA roles |
 
 Exit code is `1` on errors, `0` on warnings only.
@@ -31,7 +35,7 @@ Exit code is `1` on errors, `0` on warnings only.
 ```yaml
 - name: A11Y.md static gate
   run: |
-    curl -sO https://raw.githubusercontent.com/fecarrico/A11Y.md/v2.0.2/tools/verify-a11y.py
+    curl -sO https://raw.githubusercontent.com/fecarrico/A11Y.md/v2.1.0/tools/verify-a11y.py
     python3 verify-a11y.py . --src src --warn-only   # drop --warn-only once the team is ready
 ```
 
