@@ -11,7 +11,7 @@ Choose the integration method that matches your AI ecosystem:
 ### Method 1: The `.cursorrules` or `CLAUDE.md` Injection (Recommended)
 If your AI assistant uses a `.cursorrules` file or a `CLAUDE.md` file, you can "force" the canonical status of A11Y.md. Add **one rule** to your agent's configuration file:
 
-> *"When developing the frontend, follow strictly the accessibility rules defined in A11Y.md: https://github.com/fecarrico/A11Y.md/blob/main/docs/en/A11Y.md"*
+> *"When developing the frontend, follow strictly the accessibility rules in the file https://raw.githubusercontent.com/fecarrico/A11Y.md/main/docs/en/A11Y.md"*
 
 That's it — no files copied. The AI reads the core file and lazy-loads only the reference guides it needs, always up to date.
 
