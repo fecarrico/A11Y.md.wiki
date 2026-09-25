@@ -31,9 +31,11 @@ Exit code is `1` on errors, `0` on warnings only.
 ```yaml
 - name: A11Y.md static gate
   run: |
-    curl -sO https://raw.githubusercontent.com/fecarrico/A11Y.md/v1.2.0/tools/verify-a11y.py
+    curl -sO https://raw.githubusercontent.com/fecarrico/A11Y.md/v2.0.2/tools/verify-a11y.py
     python3 verify-a11y.py . --src src --warn-only   # drop --warn-only once the team is ready
 ```
+
+**When it cannot run, say so.** Since the *Static Gate* rule (§2), the agent records the outcome of every run — `PASS`, `FAIL`, or `NOT RUN` with the exact reason — in the *Static gate* field of `REPORT.md`, and a run that was denied, had no shell or errored out is also stated in the delivery message, in words the user can act on. The script prints the line to record at the end of every run. A gate that silently did not run is indistinguishable from one that passed — which is exactly what the project's own benchmark found when the script was denied in six runs and no journey said so.
 
 Vendoring the script into your own repository is equally valid, and gives you a reviewable diff when you upgrade.
 

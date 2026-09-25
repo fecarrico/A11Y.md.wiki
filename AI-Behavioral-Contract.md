@@ -75,7 +75,12 @@ Rules 1–13 tell the AI how to write the code. This one makes it produce the pr
 **The Constraint:** Before any delivery to an end user (published build, deploy, shared artifact, tag), the AI must verify that a `REPORT.md` exists, came from the template, and is newer than the last interface change. If it does not exist, the AI must generate it or state explicitly that the delivery carries no conformance evidence.
 **Why the trigger is an event, not a phase:** a [field post-mortem](Evidence-and-Research) documented an agent waiting for a "final delivery" that a continuously delivered project never reaches. The report stayed perpetually one step away from being necessary.
 
-### 17. Independent Verification
+### 17. Static Gate
+Rule 16 makes the AI produce the proof; rule 18 says who may sign it. This one makes the AI run the only mechanical check the project ships for that proof — and forbids losing it in silence.
+**The Constraint:** Before any delivery to an end user, when a shell is available, the AI must run `tools/verify-a11y.py` against the project and record the outcome — PASS, FAIL, or the exact reason it did not run — in the *Static gate* field of `REPORT.md`. If the run is denied by a permission, there is no shell, or the script errors out, the AI must not proceed silently: the report states it, and the delivery message tells the user that the gate did not run and what it would have checked.
+**Why disclosure is the rule, not execution:** the standard stays portable markdown — no runtime is ever a precondition. What the project's own [benchmark](Evidence-and-Research) showed is the failure mode this rule targets: the script shipped in both treatment arms, was denied in six runs, and no journey said so. A gate that silently did not run is indistinguishable from one that passed. Mechanics and the disclosure wording: [Static Verification Tools](Static-Verification-Tools).
+
+### 18. Independent Verification
 Rule 16 makes the AI produce the proof. This one says the proof cannot be written only by the agent whose work it certifies. A model reviewing its own output re-runs the reasoning that produced the defect; the same model reviewing *another* model's output does not. The evidence this project owns is sharper still: the `aria-controls` bug that became the [Orphaned ARIA Reference](Anti-patterns-and-Protocol) anti-pattern survived the generating agent, axe **and** Lighthouse — it surfaced only in a test [someone else ran](Evidence-and-Research).
 
 **The Constraint:** Before a `REPORT.md` can carry ✅ PASS, the Section 7 checkpoints that do not require a human must be reproduced by a verifier that did not write the code, and the report must declare the level of independence it reached:
@@ -90,7 +95,7 @@ Rule 16 makes the AI produce the proof. This one says the proof cannot be writte
 
 **This does not move the human out of the loop.** It removes the *generator* from the position of sole witness of the mechanical part. Every human checkpoint stays mandatory at every independence level — a second agent can resolve a reference across two files, it cannot hear a screen reader, judge whether an image is decorative, or confirm a caption.
 
-### 18. Mode Awareness
+### 19. Mode Awareness
 AI agents often attempt to rewrite entire files to fix a single missing `aria-label`, destroying the developer's work.
 **The Constraint:** The AI must be mode-aware. When generating new code, it must apply all rules proactively as an architect. When reviewing existing code, it must act as a precise surgeon, suggesting targeted fixes without proposing total rewrites (unless the structural damage is classified as CRITICAL). If an `EXCEPTIONS.md` exists, it must be consulted: an entry is a legitimate dispensation, but an expired one must be flagged as 🟠 HIGH technical debt.
 
