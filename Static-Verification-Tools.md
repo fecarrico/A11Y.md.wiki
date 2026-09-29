@@ -24,6 +24,7 @@ python3 verify-a11y.py [PROJECT_DIR] [--src SUBDIR] [--warn-only]
 | `gitignore` | project artifacts excluded from version control |
 | `independence` | report with no *Verification Independence* field, or claiming PASS on `self-reported` |
 | `gate-declared` | no *Static gate* field, PASS declared while the run finds errors, NOT RUN declared while running |
+| `standard-version` | report that does not name the A11Y.md version it was verified against (warning), or left the template placeholder in the field (error) — evidence must be re-readable against the rules in force |
 | `contrast-evidence` | every contrast pair recorded in the report is **recomputed** with the WCAG formula — a ratio that does not match, or a ✅ below its floor, fails |
 | `clickable-div` · `placeholder-label` · `half-climbed-aria` · `aria-soup` · `nullified-alt` · `orphaned-aria` · `overlay` | the Section 6 anti-patterns a text search can catch and axe cannot see: handlers in source (React, Vue, Svelte, Angular), placeholder as the only label, `tablist` without `tab`, redundant roles, `alt` cancelled by `aria-hidden`, overlay vendor scripts |
 | source scan | clickable divs, positive `tabindex`, `outline: none`, redundant ARIA roles |

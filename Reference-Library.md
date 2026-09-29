@@ -2,16 +2,17 @@
 
 The core `A11Y.md` file is the command center, but it cannot contain the specific ARIA logic for every single component in existence. That is why the project includes a massive **Reference Library**.
 
-Currently containing **29 engineering guides** (`guide-*.md`), this library is an actionable, code-ready database of accessibility protocols.
+Currently containing **31 engineering guides** (`guide-*.md`), this library is an actionable, code-ready database of accessibility protocols.
 
-## The Taxonomy of the 29 Guides
+## The Taxonomy of the 31 Guides
 
 To manage complexity, the library is divided into four logical domains:
 
 ### Domain 1: Interactive Components & APG
 Focused on expected behavior (keyboard, ARIA roles, focus management) based on the W3C standards.
 - `guide-buttons.md` — Buttons, CTAs, actions.
-- `guide-forms.md` — Inputs, validations, explicit label binding.
+- `guide-forms.md` — Inputs, validations, explicit label binding, `fieldset`/`legend` grouping.
+- `guide-form-controls.md` — Checkbox, radio group, switch, slider, native select and the disabled state: the native control is the pattern, a custom one owes name, role, state and the same keys.
 - `guide-modals.md` — Native dialogs, focus trapping.
 - `guide-tabs-accordion.md` — Hidden panels, aria-expanded, arrow key navigation.
 - `guide-carousels-sliders.md` — Auto-advance as *the* problem: pause first in tab order, rotation stops on focus, off-screen slides `inert`, auto-rotation never announced.
@@ -54,7 +55,7 @@ Guides geared towards software architecture, accessibility DevOps, and auditing.
 
 ## Lazy Context Loading in Action
 
-If you ask your AI to *"Build a DataGrid with drag & drop and infinite pagination"*, you do not want it to load all 29 guides into its memory. Doing so would bloat the prompt, waste tokens, and confuse the AI.
+If you ask your AI to *"Build a DataGrid with drag & drop and infinite pagination"*, you do not want it to load all 31 guides into its memory. Doing so would bloat the prompt, waste tokens, and confuse the AI.
 
 Because of **Rule 2 of the AI Behavioral Contract (Lazy Context Loading)**, the AI is programmed to manage its own context. It will surgically search your repository and load only:
 1. `A11Y.md` (The core rules)

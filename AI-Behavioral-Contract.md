@@ -72,7 +72,7 @@ An accepted deviation that nobody wrote down is indistinguishable from a bug —
 
 ### 16. Release Evidence
 Rules 1–13 tell the AI how to write the code. This one makes it produce the proof — the only part that survives the AI's absence.
-**The Constraint:** Before any delivery to an end user (published build, deploy, shared artifact, tag), the AI must verify that a `REPORT.md` exists, came from the template, and is newer than the last interface change. If it does not exist, the AI must generate it or state explicitly that the delivery carries no conformance evidence.
+**The Constraint:** Before any delivery to an end user (published build, deploy, shared artifact, tag), the AI must verify that a `REPORT.md` exists, came from the template, names the version of the standard it was verified against, and is newer than the last interface change. If it does not exist, the AI must generate it or state explicitly that the delivery carries no conformance evidence.
 **Why the trigger is an event, not a phase:** a [field post-mortem](Evidence-and-Research) documented an agent waiting for a "final delivery" that a continuously delivered project never reaches. The report stayed perpetually one step away from being necessary.
 
 ### 17. Static Gate
