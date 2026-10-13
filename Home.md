@@ -43,3 +43,11 @@ If you have ideas on how to improve the AI Behavioral Contract or the Reference 
 1. **Accessibility from Genesis:** Your AI agents are conditioned to prioritize semantic HTML and ARIA patterns before they even start writing styles.
 2. **Deterministic Context:** AI models hallucinate when instructions are vague. A11Y.md provides strict, unambiguous rules that agents can follow. (See [Practical Examples](Practical-Examples)).
 3. **Task Completion is the Metric:** Accessibility here is not about chasing audit scores; it's a precondition for use. If a user cannot complete a task, the feature is broken.
+
+## 🎨 The Design Edition: DA11Y.md
+
+**Make your screens and components accessible before the first pixel with [DA11Y.md](https://fecarrico.github.io/da11ymd/).**
+
+Many accessibility decisions are made before the code exists, in the design file: contrast, touch target size, focus states, error messages, reading order. DA11Y.md is the design edition of A11Y.md and brings these rules to the moment the screen is drawn. The Figma agent reads it by link, the same way a coding agent reads A11Y.md, and the design report it leaves reaches whoever builds the product, who follows A11Y.md in code. It uses the same compliance profiles, thresholds and severity model, compiled from a pinned copy of this standard.
+
+[Explore DA11Y.md](https://fecarrico.github.io/da11ymd/) · [Repository](https://github.com/fecarrico/DA11Y.md)

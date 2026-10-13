@@ -25,3 +25,6 @@
 ### 🌍 Proof & Adoption
 - [Project Gallery](Project-Gallery)
 - [Evidence & Research](Evidence-and-Research)
+
+### 🎨 Design Edition
+- [DA11Y.md](https://fecarrico.github.io/da11ymd/)
