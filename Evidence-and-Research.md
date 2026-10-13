@@ -73,6 +73,17 @@ The only evidence here that is not somebody else's: a documented failure of this
 
 > A standard that only measures other people's work has a blind spot where its own failures live. This entry exists so that this one is on the record.
 
+## 🔬 Our second field failure (2026-10-13)
+
+The same kind of evidence as the entry above, two and a half months later, on the maintainer's own project.
+
+- **What happened:** an agent built a landing page under the Shield profile, over four days and one context compaction. It opened the guides for the components a request was *about* (buttons, the animated hero) and built the ones that arrived inside layout requests (tabs, the skip link, a status message, the palette, reflow) from memory. Nine of the twelve guides the page called for were opened only after the maintainer found the first defects by keyboard, or never. Four of the six defects found broke rules of the core itself, not of a guide: content hidden until a script runs, reflow at 320 px, text at 200%, acronyms without expansion.
+- **The mechanism that should have caught it did not run.** The static gate failed for want of a `REPORT.md`, and the agent recorded the failure as "expected for a lab" across 21 previews shared for review. The report is the one artifact that forces every guide's scenarios to run.
+- **The finding, verifiable in the standard's own text:** §2.1 said *"load only the row that matches the task at hand"*, in the singular, and the core called itself *"sufficient for most generation tasks"*. The verification checked each component against *"the guide loaded for it"*, so a guide never loaded was never checked. And *"delivery to an end user"* left room to read a preview for the owner as no delivery at all.
+- **What one defect taught:** the tabs guide said only that `Tab` moves into the panel. In one day the gap was read three ways: a stop on every panel (the agent, from memory), a needless stop (a keyboard pass), no stop on any panel (the fix). Those panels opened with a paragraph, and for that case the [APG](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) asks for the stop, so the first reading was right.
+- **What changed:** [v2.4.0](https://github.com/fecarrico/A11Y.md/releases/tag/v2.4.0) makes the §2.1 map fire on each component the interface contains, whatever the request names, takes the verification inventory from the delivered interface, names a preview shared for review as a delivery, and puts the APG condition in the tabs guide.
+- **Honest limits:** the incident report was written by the agent that failed, from its own session log, at the maintainer's request. The facts (which guide was opened when, the gate runs, the markup) come from that log. The causal narrative is a reconstruction. The reading of the tabs case was checked against the session's markup and the APG text.
+
 ## 🧪 The first independent test of this standard (2026-06-16)
 
 Everything else on this page is either third-party research or our own failure. This is the one entry where somebody took the standard and measured it.

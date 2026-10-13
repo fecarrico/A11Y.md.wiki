@@ -87,6 +87,8 @@ The repository's linter had always checked that every guide was *reachable* — 
 
 **§2.1, the Loading Triggers map**, is the answer: one table, task keywords on the left, file on the right, plus the three templates with their events. The `triggers` check in `lint-standard.py` now enforces it — a new guide that lands in `references/` without a row in the map fails the lint, even though every older check passes.
 
+**Discoverable is not triggered (2.4.0).** The map fixed *which* file matches *which* component; it left *what counts as the task* to the agent. A [field case](Evidence-and-Research) on 2026-10-13 showed the gap: an agent opened the guides for the components each request was about and built the ones that arrived inside layout requests (tabs, a skip link, a status message) from memory. The wording helped: *"load only the row that matches the task at hand"*, in the singular, and *"A11Y.md alone is sufficient for most generation tasks"*. Since 2.4.0 a row fires for every component the interface contains, as it is built, and the verification at delivery inventories the interface instead of the guides that happened to be opened, so a skipped guide is caught at the last checkpoint instead of never. Lazy loading stays: each guide still enters only with its component.
+
 ## Why this architecture was chosen
 
 The goal of A11Y.md is **not** to become another large permanent system prompt.

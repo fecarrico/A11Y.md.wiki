@@ -10,7 +10,7 @@ AI agents tend to be overly optimistic. If they see a `<div>` styled beautifully
 
 ### 2. Lazy Context Loading
 LLMs have finite context windows. Feeding an AI every accessibility reference at once dilutes its focus and wastes tokens.
-**The Architectural Strategy:** The A11Y.md project was designed with a "Lazy Context Loading" prompt strategy. The AI is explicitly instructed to rely on the core `A11Y.md` file globally, but to **only load specific reference files** (like `guide-modals.md`) when the user's prompt actually requires building that specific component. The user doesn't have to manage this; the AI manages its own context.
+**The Architectural Strategy:** The A11Y.md project was designed with a "Lazy Context Loading" prompt strategy. The AI is explicitly instructed to rely on the core `A11Y.md` file globally, but to **only load specific reference files** (like `guide-modals.md`) for the components the interface actually contains. Since 2.4.0 the trigger is the component, not the subject of the request: tabs built inside a layout request still load the tabs guide, and the verification at delivery takes its inventory from the interface, so a guide skipped during the build is opened then. The user doesn't have to manage this; the AI manages its own context.
 
 ### 3. Prioritize WAI-ARIA APG
 When asked to build complex interactive components, AI often hallucinates proprietary logic that breaks screen readers.
@@ -72,8 +72,9 @@ An accepted deviation that nobody wrote down is indistinguishable from a bug —
 
 ### 16. Release Evidence
 Rules 1–13 tell the AI how to write the code. This one makes it produce the proof — the only part that survives the AI's absence.
-**The Constraint:** Before any delivery to an end user (published build, deploy, shared artifact, tag), the AI must verify that a `REPORT.md` exists, came from the template, names the version of the standard it was verified against, and is newer than the last interface change. If it does not exist, the AI must generate it or state explicitly that the delivery carries no conformance evidence. Since 2.3.0, the public statement (`ACCESSIBILITY.md`, from the fourth template) is drafted from this report and `EXCEPTIONS.md`, never ahead of them: it must not declare a status the report does not carry.
+**The Constraint:** Before any delivery to an end user (published build, deploy, shared artifact or preview shared for review, tag), the AI must verify that a `REPORT.md` exists, came from the template, names the version of the standard it was verified against, and is newer than the last interface change. If it does not exist, the AI must generate it or state explicitly that the delivery carries no conformance evidence. Since 2.3.0, the public statement (`ACCESSIBILITY.md`, from the fourth template) is drafted from this report and `EXCEPTIONS.md`, never ahead of them: it must not declare a status the report does not carry.
 **Why the trigger is an event, not a phase:** a [field post-mortem](Evidence-and-Research) documented an agent waiting for a "final delivery" that a continuously delivered project never reaches. The report stayed perpetually one step away from being necessary.
+**Why a preview counts (since 2.4.0):** a [second field case](Evidence-and-Research) showed an agent waiving the report across 21 previews shared for the maintainer's review, because the project was "a lab" — and the report was the one mechanism that would have forced every guide's scenarios to run. A delivery is any moment the interface leaves the session that built it for someone else to use or evaluate.
 
 ### 17. Static Gate
 Rule 16 makes the AI produce the proof; rule 18 says who may sign it. This one makes the AI run the only mechanical check the project ships for that proof — and forbids losing it in silence.
