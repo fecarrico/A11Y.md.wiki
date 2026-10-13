@@ -22,6 +22,8 @@ Each profile mixes two layers: **WCAG Success Criteria** at its target level (ci
 
 When the product serves Brazil, the declared profile also states its NBR 17225:2025 level: **Standard (AA) ≈ regular** (all 96 requirements — declared equivalent to WCAG 2.2 A+AA) and **Shield (AAA) ≈ plena** (requirements + all 50 recommendations, each unmet one carrying a reasonable justification in `EXCEPTIONS.md`). Details and the Annex A critical-items checklist live in [Governance & Compliance](Governance-and-Compliance).
 
+**Mobile apps — ABNT NBR 17060:2022 (since 2.3.0).** For a native, hybrid or web app on phones and tablets the Brazilian reference is NBR 17060, on a WCAG 2.1 base — a build conforming to this standard already satisfies nearly all of it. The norm defines no levels; the standard maps **Standard = every requirement** and **Shield = requirements + every recommendation**, each unmet one justified in `EXCEPTIONS.md`. The items that say more than WCAG, and the sources, live in the *Brazil* section of [`guide-platform-native.md`](https://github.com/fecarrico/A11Y.md/blob/main/docs/en/references/guide-platform-native.md).
+
 ## 🚀 The Launchpad Profile (A) — The Tactical MVP
 - **Target Standard:** WCAG 2.2 A
 - **Use Cases:** Rapid MVPs, internal tools, early-stage prototypes.

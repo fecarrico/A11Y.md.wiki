@@ -19,6 +19,7 @@ When your company needs to sell B2B software, buyers will often ask for a **VPAT
 A11Y.md prepares you for this by enforcing documentation:
 - The `A11Y.md` file acts as your organization's official accessibility policy.
 - The `EXCEPTIONS.md` file (especially when using the Launchpad profile) acts as your known issues log, demonstrating transparency and a roadmap for remediation — which is exactly what auditors look for in a VPAT.
+- The `ACCESSIBILITY.md` statement (since 2.3.0) is the public face of both: GitHub shows it as the repository's **Accessibility** tab, and it is written from the report and the exceptions log, never ahead of them. See [Operational Templates](Operational-Templates).
 
 ## The Verification Workflow (Definition of Done)
 

@@ -1,6 +1,6 @@
 # Operational Templates
 
-A11Y.md provides three templates in the `templates/` folder: `REPORT.md`, `EXCEPTIONS.md`, and `A11Y-DECISIONS.md`.
+A11Y.md provides four templates in the `templates/` folder: `REPORT.md`, `EXCEPTIONS.md`, `A11Y-DECISIONS.md` and, since 2.3.0, `ACCESSIBILITY.md`.
 
 These are not documentation files for you to read. They are **active process tools** meant to be integrated into your development lifecycle, acting as the bridge between the AI's generated code and human validation.
 
@@ -57,3 +57,14 @@ New in 1.1.0, this template is the AI's **cross-turn memory of choices between e
 1. **Coherence:** Before generating any interactive component, the AI reads this log and reuses the recorded pattern (see *Component Reuse* and *Decision Memory* in the Behavioral Contract) instead of re-deriving it.
 2. **House Rule Ledger:** Relaxing a House Rule† (a product decision, unlike skipping a WCAG SC) is recorded here — keeping `EXCEPTIONS.md` reserved for true normative debt.
 3. **Escalation:** The Complex Component Protocol ends here — once a human validates an exotic component, the resolved pattern is recorded so future components inherit it.
+
+## 4. ACCESSIBILITY.md (The Public Statement)
+
+New in 2.3.0, this template is the only one of the four written for the people who **use** the product rather than the people who build or audit it. GitHub shows a file named `ACCESSIBILITY.md` — at the repository root, in `.github/` or in `docs/` — as an **Accessibility** tab beside the README, and the same text serves the public declaration the EAA and the Brazilian LBI ask for.
+
+**The Rules:** it is **derived, never original**. The declared status, standard version and verification level come from `REPORT.md`; supported environments are the screen reader + browser pairs that actually ran; known barriers are every open `EXCEPTIONS.md` entry and every `[ ]`/`[!]` checkpoint, in plain language, with the workaround. The AI drafts it only when a report exists, and must not declare a status the report does not carry. A named person reviews, publishes and answers, and the file is re-issued on events: a status change, an exception opened or closed, a release.
+
+### Why is this powerful?
+1. **The receipt becomes public.** `REPORT.md` and `EXCEPTIONS.md` are evidence for auditors. The statement is the same evidence in words a user can act on, where GitHub puts it in front of every visitor.
+2. **Honesty is the default.** A statement written from the report says CONDITIONAL when the report does, and lists the barriers the exceptions log already records. [This project's own statement](https://github.com/fecarrico/A11Y.md/blob/main/ACCESSIBILITY.md) does exactly that.
+3. **One line tells the next reader where the rules are.** *"Interfaces in this project follow [A11Y.md](https://github.com/fecarrico/A11Y.md) version x.y.z under the Standard profile"* names the standard, its version and its URL: an auditor knows which rules the artifacts answer to, the next agent knows what to load, and a code search for the URL finds the adoption.
