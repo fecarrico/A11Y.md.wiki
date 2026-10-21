@@ -40,7 +40,7 @@ This is the most critical template if you are using the **Launchpad (A) Profile*
 
 When a startup is moving fast, they might decide that shipping text below the 4.5:1 contrast ratio (SC 1.4.3) on a dense dashboard is acceptable for now, because fixing it requires a design overhaul. They consciously decide to accept the technical debt.
 
-**The Rule:** If you skip a **WCAG Success Criterion** at your target level, you MUST document it in `EXCEPTIONS.md`. (Relaxing a **House Rule†** — like dropping from the 44x44px design target to the 24x24px WCAG floor of SC 2.5.8 — is a product decision instead, recorded in `A11Y-DECISIONS.md`.)
+**The Rule:** If you skip a **WCAG Success Criterion** at your target level, you MUST document it in `EXCEPTIONS.md`. (Relaxing an **A11Y.md rule†** — like dropping from the 44x44px design target to the 24x24px WCAG floor of SC 2.5.8 — is a product decision instead, recorded in `A11Y-DECISIONS.md`.)
 
 ### Why is this powerful?
 1. **Traceability:** It proves that the team didn't just "forget" accessibility; they made a conscious, temporary business decision.
@@ -55,7 +55,7 @@ New in 1.1.0, this template is the AI's **cross-turn memory of choices between e
 
 ### Why is this powerful?
 1. **Coherence:** Before generating any interactive component, the AI reads this log and reuses the recorded pattern (see *Component Reuse* and *Decision Memory* in the Behavioral Contract) instead of re-deriving it.
-2. **House Rule Ledger:** Relaxing a House Rule† (a product decision, unlike skipping a WCAG SC) is recorded here — keeping `EXCEPTIONS.md` reserved for true normative debt.
+2. **A11Y.md rule ledger:** Relaxing an A11Y.md rule† (a product decision, unlike skipping a WCAG SC) is recorded here — keeping `EXCEPTIONS.md` reserved for true normative debt.
 3. **Escalation:** The Complex Component Protocol ends here — once a human validates an exotic component, the resolved pattern is recorded so future components inherit it.
 
 ## 4. ACCESSIBILITY.md (The Public Statement)

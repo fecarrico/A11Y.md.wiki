@@ -68,7 +68,7 @@ Two implementations can both pass A11Y.md and axe and still diverge (different `
 
 ### 15. Exception Memory
 An accepted deviation that nobody wrote down is indistinguishable from a bug — and it never gets fixed, because nobody owns it.
-**The Constraint:** When knowingly accepting a violation of a WCAG SC at the target level, the AI must create or update `EXCEPTIONS.md` **in the same turn**, from the template, with risk owner, approver, tracking issue and expiry. An accepted-but-unrecorded exception is a contract violation, not a pending decision. (Relaxing a House Rule is a product decision — that belongs in `A11Y-DECISIONS.md`.)
+**The Constraint:** When knowingly accepting a violation of a WCAG SC at the target level, the AI must create or update `EXCEPTIONS.md` **in the same turn**, from the template, with risk owner, approver, tracking issue and expiry. An accepted-but-unrecorded exception is a contract violation, not a pending decision. (Relaxing an A11Y.md rule is a product decision — that belongs in `A11Y-DECISIONS.md`.)
 
 ### 16. Release Evidence
 Rules 1–13 tell the AI how to write the code. This one makes it produce the proof — the only part that survives the AI's absence.

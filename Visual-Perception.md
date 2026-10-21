@@ -4,7 +4,7 @@ Most accessibility guidelines treat design as a rigid set of prohibitions. A11Y.
 
 ## The Density Exception (Typography)
 
-The standard rule is clear: **Text must never be smaller than 12px** under the default Standard (AA) profile. This is a **House Rule†** — WCAG defines no minimum font size at any level; 12px is this standard's ergonomic policy.
+The standard rule is clear: **Text must never be smaller than 12px** under the default Standard (AA) profile. This is an **A11Y.md rule†** — WCAG defines no minimum font size at any level; 12px is this standard's ergonomic policy.
 
 However, modern financial dashboards and massive data tables often require extreme density. Banning anything under 12px outright often results in developers ignoring the rule entirely.
 

@@ -14,8 +14,8 @@ This establishes the baseline for the AI. The AI is instructed that a feature la
 ## 0.1. Compliance Profiles
 A11Y.md doesn't demand impossible perfection from day one. It introduces 3 modular profiles:
 - **🛡️ Shield (AAA):** Extreme rigor (7:1 text contrast per SC 1.4.6, 44px normative targets per SC 2.5.5 — 48px† advised). For healthcare and gov.
-- **⚖️ Standard (AA):** The default (4.5:1 contrast per SC 1.4.3; 24px WCAG floor per SC 2.5.8, with a 44px† House Rule design target). For production apps.
-- **🚀 Launchpad (A):** The tactical MVP profile. Relaxes visual rules (3:1† contrast floor, 24px† targets — House Rules, since Level A defines no such criteria) so startups don't abandon accessibility, but **strictly enforces** structural rules (keyboard, semantics). Requires an `EXCEPTIONS.md` log.
+- **⚖️ Standard (AA):** The default (4.5:1 contrast per SC 1.4.3; 24px WCAG floor per SC 2.5.8, with a 44px† A11Y.md rule design target). For production apps.
+- **🚀 Launchpad (A):** The tactical MVP profile. Relaxes visual rules (3:1† contrast floor, 24px† targets — A11Y.md rules, since Level A defines no such criteria) so startups don't abandon accessibility, but **strictly enforces** structural rules (keyboard, semantics). Requires an `EXCEPTIONS.md` log.
 
 > **Proactive AI Behavior:** The AI is instructed to actively ask you which Compliance Profile should be applied when starting a new session, if you haven't specified one in your initial prompt.
 
@@ -35,12 +35,12 @@ The AI is fed concrete, deterministic implementation rules based on the WCAG POU
 
 ## 4. Visual Directives (Strict UI Criteria)
 The visual boundaries the AI must respect when generating frontend code:
-- **Focus Indicators:** Minimum 2px thick, 3:1 contrast (a House Rule† adopting the SC 2.4.13 AAA values — AA only requires focus to be *visible*).
-- **Typography:** Never smaller than 12px under the default Standard profile (a House Rule† — WCAG defines no minimum font size at any level), except high-density UIs with 7:1 contrast as mitigation.
-- **Hit Areas:** 24x24px CSS is the WCAG 2.2 AA floor (SC 2.5.8); the AI designs to the 44x44px House Rule† target (Apple HIG / Material — normative under Shield via SC 2.5.5).
+- **Focus Indicators:** Minimum 2px thick, 3:1 contrast (an A11Y.md rule† adopting the SC 2.4.13 AAA values — AA only requires focus to be *visible*).
+- **Typography:** Never smaller than 12px under the default Standard profile (an A11Y.md rule† — WCAG defines no minimum font size at any level), except high-density UIs with 7:1 contrast as mitigation.
+- **Hit Areas:** 24x24px CSS is the WCAG 2.2 AA floor (SC 2.5.8); the AI designs to the 44x44px A11Y.md rule† target (Apple HIG / Material — normative under Shield via SC 2.5.5).
 
 > **Why Absolute Values?**
-> This often causes debate in the community, but there is a specific reason for these absolute numbers: AI models need deterministic boundaries. Without absolute numbers (like 12px or 44px), Large Language Models hallucinate "visually pleasing" solutions that completely fail real-world accessibility. These absolute values do not restrict your design; they act as an unnegotiable "mathematical floor" for the machine to operate safely. Since 1.1.0, every value is labeled by provenance — WCAG Success Criterion (cited by SC number) or House Rule† — so you always know what is law and what is this standard's policy.
+> This often causes debate in the community, but there is a specific reason for these absolute numbers: AI models need deterministic boundaries. Without absolute numbers (like 12px or 44px), Large Language Models hallucinate "visually pleasing" solutions that completely fail real-world accessibility. These absolute values do not restrict your design; they act as an unnegotiable "mathematical floor" for the machine to operate safely. Since 1.1.0, every value is labeled by provenance — WCAG Success Criterion (cited by SC number) or A11Y.md rule† — so you always know what is law and what is this standard's policy.
 
 *Read more: [Visual Perception & Color](Visual-Perception)*
 
