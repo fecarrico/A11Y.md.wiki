@@ -30,6 +30,24 @@ Honest state, stated by the project itself: WCAG 2.2 AA profile, no conformance 
 
 ---
 
+### 🐈 Astro Cat Portfolio
+
+**Astro portfolio and blog template · Sinduri Guntupalli · October 2026**
+
+A personal website template built with Astro, a Vue island and Tailwind, with a contact form that runs on Cloudflare Workers. It is the first template in this gallery, and that changes what an entry means. Every site created from it with "Use this template" starts with the same accessibility floor and with the tests that keep it there. Sinduri runs her own site, sinduri.lol, on the same base.
+
+The floor is WCAG 2.2 AA with AAA text contrast. The automated checks run in Chromium, Firefox and WebKit on every pull request, and a violation blocks the merge. In Sinduri's own words:
+
+> *"Thanks to A11Y.md, I learned that axe, an automated accessibility checker, has some Web Content Accessibility Guidelines rules switched off by default. Both sites turn them on. They also follow two more principles from A11Y.md: every choice between conflicting access needs is recorded, and no content is held back behind a script."*
+
+All three are in the code. The axe scans switch on five rules that ship disabled, `label-content-name-mismatch` among them ([`tests/wcag.ts`](https://github.com/sindurigf/astro-cat-portfolio/blob/main/tests/wcag.ts)). The contributor checklist in [`ACCESSIBILITY.md`](https://github.com/sindurigf/astro-cat-portfolio/blob/main/ACCESSIBILITY.md) asks anyone who meets two conflicting needs to name both groups, choose, and write down the reason, and the light and dark theme menu is the first choice recorded there. A test turns JavaScript off and checks that the cats drawn by a script still have their names in text ([`tests/no-script.spec.ts`](https://github.com/sindurigf/astro-cat-portfolio/blob/main/tests/no-script.spec.ts)).
+
+Honest state, stated by the project itself and asserted by a test: *"Target only. No claim that the site meets it."* The known gaps are published, starting with a contact form error path that no person has tested yet and *"No screen reader testing."*
+
+🔗 [Template repository](https://github.com/sindurigf/astro-cat-portfolio) · [Live template](https://template.sinduri.lol/) · [Sinduri's site](https://sinduri.lol/) · 📬 [Submission](https://github.com/sindurigf/astro-cat-portfolio/issues/108)
+
+---
+
 ## 📬 Submit your project
 
 Built something with A11Y.md in the loop — a product, a prototype, an internal tool? [Open an issue](https://github.com/fecarrico/A11Y.md/issues) with:
