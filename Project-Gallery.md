@@ -48,6 +48,24 @@ Honest state, stated by the project itself and asserted by a test: *"Target only
 
 ---
 
+### 🖥️ BuddhiAI CLI
+
+**Documentation site and agent harness · Buddhi Kavindra Ranasinghe · November 2026**
+
+The website and user guide for BuddhiAI CLI, a command-line tool that turns a codebase into a graph and documentation that both people and AI agents can read, and sets up an agent harness for Google Antigravity on top of it.
+
+A11Y.md shows up in two places, and the second is new for this gallery. The site was built with the standard as a repo-local skill, adapted from version 2.5.0 eight days after its release, with the 31 reference guides and the four templates carried over unchanged and the MIT credit in the header. The CLI itself ships the same rule, always on, with the guides and the templates, into the `.agents/` harness of every project that runs `buddhi init`, and runs the static gate as one of its own commands. The standard reaches every project the tool sets up, not only this site. In Buddhi's own words:
+
+> *"BuddhiAI CLI embeds A11Y.md directly into its agent harness to ensure documentation and generated web projects honor the accessibility verification standard and produce an honest REPORT.md by default."*
+
+The site's [`REPORT.md`](https://github.com/Buddhilive/buddhi-ai-website/blob/main/.agents/skills/a11y/REPORT.md) is the evidence. It records the static gate passing with no errors and computes every color pair with the WCAG luminance formula, with the matrix kept in [`A11Y-DECISIONS.md`](https://github.com/Buddhilive/buddhi-ai-website/blob/main/.agents/skills/a11y/A11Y-DECISIONS.md). It also checks the skip link, the landmarks and the search dialog, which closes on Escape and returns focus to the button that opened it.
+
+Honest state, stated by the project itself: Standard profile (WCAG 2.2 AA), status CONDITIONAL, verification self-reported, and *"No screen-reader and browser pair was tested."*
+
+🔗 [Live site](https://cli.buddhilive.com/) · [Site repository](https://github.com/Buddhilive/buddhi-ai-website) · [BuddhiAI CLI](https://github.com/Buddhilive/buddhi-cli) · 📬 [Submission](https://github.com/Buddhilive/buddhi-ai-website/issues/3)
+
+---
+
 ## 📬 Submit your project
 
 Built something with A11Y.md in the loop — a product, a prototype, an internal tool? [Open an issue](https://github.com/fecarrico/A11Y.md/issues) with:
